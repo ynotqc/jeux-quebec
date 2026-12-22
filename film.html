@@ -240,7 +240,6 @@ main{max-width:1180px}
       <li><b>2</b>Clique sur le film à garder</li>
       <li><b>3</b>Change d’avis quand tu veux avec « Année précédente »</li>
     </ul>
-    <p class="note">Les affiches viennent de Wikipédia et demandent une connexion Internet. Quand une affiche est introuvable, le titre s’affiche à la place. Les listes sont une sélection de films connus; certaines années, surtout avant 2000, comptent moins de 5 films.</p>
   </div>
   <div class="heroart" aria-hidden="true"><svg viewBox="0 0 300 300" aria-hidden="true"><g stroke="#0d0d0d" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
 <rect x="46" y="136" width="216" height="134" fill="#fff"/>
@@ -638,6 +637,15 @@ function champion(w){
   C.appendChild(again); C.appendChild(back);
 }
 $("tourbtn").addEventListener("click", startTour);
+
+/* son dans les menus et liens */
+document.addEventListener("click", function(e){
+  var el = e.target.closest ? e.target.closest(".start,.home,.gcard,#again,#tourbtn,#copy,#back,.chg,#tctrl button") : null;
+  if(!el) return;
+  if(el.tagName==="A" && el.href && !el.target){
+    e.preventDefault(); pop(); var u = el.href; setTimeout(function(){ location.href = u; }, 140);
+  } else if(el.className.indexOf("start")<0 || true){ pop(); }
+});
 </script>
 </body>
 </html>

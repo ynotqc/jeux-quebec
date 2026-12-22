@@ -229,7 +229,6 @@ body:has(.card.playing) .eq i{animation:eq .9s ease-in-out infinite}
       <button class="start" data-n="32"><b>Top 32</b><small>31 duels</small></button>
       <button class="start" data-n="16"><b>Top 16</b><small>15 duels · rapide</small></button>
     </div>
-    <p class="note">Il n’existe pas de classement officiel des 50 meilleurs artistes. J’ai pris comme base un classement de popularité des artistes québécois (palmarès au Québec, site Philouzone), auquel j’ai ajouté de grands noms qui n’y figurent pas, comme Gilles Vigneault, Félix Leclerc, Diane Dufresne, Beau Dommage, Charlotte Cardin ou Karkwa. L’ordre sert seulement aux modes Top 32 et Top 16. Les photos viennent de Wikipédia.</p>
   </div>
   <div class="heroart" aria-hidden="true"><svg viewBox="0 0 300 300" aria-hidden="true"><g transform="rotate(-35 150 150)" stroke="#0d0d0d" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
 <rect x="136" y="22" width="28" height="100" fill="#ffe14d"/>
@@ -479,6 +478,15 @@ function champion(w){
   C.appendChild(again); C.appendChild(back);
 }
 document.querySelectorAll(".start").forEach(function(b){ b.addEventListener("click", function(){ startTour(+b.getAttribute("data-n")); }); });
+
+/* son dans les menus et liens */
+document.addEventListener("click", function(e){
+  var el = e.target.closest ? e.target.closest(".start,.home,.gcard,#again,#tourbtn,#copy,#back,.chg,#tctrl button") : null;
+  if(!el) return;
+  if(el.tagName==="A" && el.href && !el.target){
+    e.preventDefault(); pop(); var u = el.href; setTimeout(function(){ location.href = u; }, 140);
+  } else if(el.className.indexOf("start")<0 || true){ pop(); }
+});
 </script>
 </body>
 </html>

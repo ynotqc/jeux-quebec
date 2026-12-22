@@ -225,7 +225,6 @@ body:has(.card.playing) .eq i{animation:eq .9s ease-in-out infinite}
       <li><b>2</b>Réécoute à ton rythme avec ▶</li>
       <li><b>3</b>Garde une seule chanson par année</li>
     </ul>
-    <p class="note">Les extraits et les pochettes viennent d’iTunes et demandent une connexion Internet. Les listes viennent de palmarès et de listes de classiques québécois. Chaque année compte 5 chansons. Pour les années 60, plusieurs chansons n’ont pas d’extrait sur iTunes: un lien YouTube est alors proposé.</p>
   </div>
   <div class="disc" aria-hidden="true"><div class="lab">⚜</div></div>
 </section>
@@ -704,6 +703,15 @@ function champion(w){
   C.appendChild(again); C.appendChild(back);
 }
 $("tourbtn").addEventListener("click", startTour);
+
+/* son dans les menus et liens */
+document.addEventListener("click", function(e){
+  var el = e.target.closest ? e.target.closest(".start,.home,.gcard,#again,#tourbtn,#copy,#back,.chg,#tctrl button") : null;
+  if(!el) return;
+  if(el.tagName==="A" && el.href && !el.target){
+    e.preventDefault(); pop(); var u = el.href; setTimeout(function(){ location.href = u; }, 140);
+  } else if(el.className.indexOf("start")<0 || true){ pop(); }
+});
 </script>
 </body>
 </html>
