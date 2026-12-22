@@ -215,6 +215,12 @@ main{max-width:1180px}
 @keyframes clapa{0%,55%,100%{transform:rotate(-22deg)}70%{transform:rotate(0)}}
 .heroart .clap{animation:clapa 2.6s ease-in-out infinite}
 @media(max-width:760px){.heroart{order:-1;width:min(56vw,230px)}}
+
+.list{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.row{flex-wrap:wrap;row-gap:10px}
+.row .info{flex:1 1 150px;min-width:130px}
+.row .info b{overflow-wrap:break-word;word-break:normal}
+.row .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
 </style>
 </head>
 <body>
@@ -511,6 +517,7 @@ function showEnd(){
     if(p.img){ var im=new Image(); im.alt=""; im.src=p.img; im.onload=function(){var cv=r.querySelector(".cov");cv.innerHTML="";cv.appendChild(im)}; }
     var cb=document.createElement("button"); cb.className="ghost chg"; cb.textContent="Changer"; cb.addEventListener("click", function(){ editYear(idx); }); r.appendChild(cb);
     var a=document.createElement("a"); a.href=trailer({t:p.t,y:p.year}); a.target="_blank"; a.rel="noopener"; a.textContent="Bande-annonce"; r.appendChild(a);
+    var acts=document.createElement("div"); acts.className="acts"; Array.prototype.slice.call(r.children).forEach(function(c){ if(c.tagName==="BUTTON"||c.tagName==="A") acts.appendChild(c); }); r.appendChild(acts);
     L.appendChild(r);
   });
 }

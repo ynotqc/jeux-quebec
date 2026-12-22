@@ -199,6 +199,12 @@ body:has(.card.playing) .eq i{animation:eq .9s ease-in-out infinite}
 .bscroll .champbox{fill:#ffe14d;stroke:#0d0d0d;stroke-width:4}
 .bscroll .ct1{font-family:"Archivo Black",sans-serif;font-size:12px;fill:#0d0d0d}
 .bscroll .ct2{font-family:"Archivo Black",sans-serif;font-size:14px;fill:#0d0d0d}
+
+.list{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.row{flex-wrap:wrap;row-gap:10px}
+.row .info{flex:1 1 150px;min-width:130px}
+.row .info b{overflow-wrap:break-word;word-break:normal}
+.row .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}
 </style>
 </head>
 <body>
@@ -577,6 +583,7 @@ function showEnd(){
     if(p.preview){ var b=document.createElement("button"); b.className="ghost"; b.textContent="▶"; b.addEventListener("click", function(){ playClip(p.preview, null); }); r.appendChild(b); }
     var cb=document.createElement("button"); cb.className="ghost chg"; cb.textContent="Changer"; cb.addEventListener("click", function(){ editYear(idx); }); r.appendChild(cb);
     var a=document.createElement("a"); a.href=yt(p); a.target="_blank"; a.rel="noopener"; a.textContent="YouTube"; r.appendChild(a);
+    var acts=document.createElement("div"); acts.className="acts"; Array.prototype.slice.call(r.children).forEach(function(c){ if(c.tagName==="BUTTON"||c.tagName==="A") acts.appendChild(c); }); r.appendChild(acts);
     L.appendChild(r);
   });
 }
