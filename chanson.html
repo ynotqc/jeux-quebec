@@ -186,6 +186,19 @@ body:has(.card.playing) .eq i{animation:eq .9s ease-in-out infinite}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .dcard .cov{max-width:min(260px,34vh)}
+
+.bracketbox{margin:34px auto 0;padding:18px;background:#fff;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.bracketbox h2{margin:0 0 4px;font-size:1.5rem;text-transform:uppercase}
+.bracketbox p{margin:0 0 12px;font-size:.9rem}
+.bscroll{overflow-x:auto;padding-bottom:8px}
+.bscroll svg{display:block;margin:0 auto;max-width:none}
+.bscroll .ln{stroke:#9a9a9a;stroke-width:2}
+.bscroll .lw{stroke:var(--blue);stroke-width:3}
+.bscroll text{font-family:"Space Grotesk",system-ui,sans-serif;font-size:12px;fill:#444}
+.bscroll .tw{font-weight:700;fill:var(--blue)}
+.bscroll .champbox{fill:#ffe14d;stroke:#0d0d0d;stroke-width:4}
+.bscroll .ct1{font-family:"Archivo Black",sans-serif;font-size:12px;fill:#0d0d0d}
+.bscroll .ct2{font-family:"Archivo Black",sans-serif;font-size:14px;fill:#0d0d0d}
 </style>
 </head>
 <body>
@@ -261,6 +274,12 @@ body:has(.card.playing) .eq i{animation:eq .9s ease-in-out infinite}
 </section>
 </main>
 <script>
+/* son « pop bulle » quand on choisit */
+var __ac=null;
+function pop(){try{var c=__ac=__ac||new (window.AudioContext||window.webkitAudioContext)();if(c.state==="suspended")c.resume();
+var o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type="sine";o.frequency.setValueAtTime(500,t);o.frequency.exponentialRampToValueAtTime(1000,t+.12);
+g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.17)}catch(e){}}
+
 var RAW = {
 1960:`André Sylvain|Un soir~Joël Denis|Copain copain~Ginette Reno|Non papa~Jen Roger|Le cha cha cha~Pierre Lalonde|Ah vive les vacances`,
 1961:`Claude Léveillée|Frédéric~Claude Léveillée|Emmène-moi au bout du monde~Muriel Millard|Dans nos vieilles maisons~Gilles Vigneault|Jack Monoloy~Jen Roger|Le miracle de Ste-Anne~Jean-Pierre Ferland|Du côté de la lune~André Sylvain|Tu n'peux pas t'figurer`,
@@ -506,6 +525,7 @@ function select(i){
   $("keep").disabled = false;
   $("keep").textContent = "Garder « "+songs[i].t+" »";
 }
+$("keep").addEventListener("click", pop);
 $("keep").addEventListener("click", function(){
   if(sel<0) return;
   var m = metas[sel];
@@ -574,6 +594,7 @@ function tourMap(p){ return {title:p.t, sub:p.a+" · "+p.year, img:p.cover, prev
 function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 function tourStopAudio(){ if(typeof stopAudio==="function") stopAudio(); }
 function startTour(){
+  var __b=document.getElementById("bracket"); if(__b) __b.remove();
   tourStopAudio();
   var items = picks.map(tourMap);
   T = {round:shuffle(items), next:[], i:0, total:items.length-1, done:0, rnd:1};
@@ -607,11 +628,12 @@ function nextDuel(){
   $("tsub").textContent = "Clique sur celui que tu préfères.";
   $("tprog").style.width = (T.done/T.total*100)+"%";
   var D = $("duel"); D.innerHTML = ""; $("tctrl").innerHTML = "";
-  function pick(w){ return function(){ tourStopAudio(); T.next.push(w); T.i += 2; T.done++; nextDuel(); }; }
+  function pick(w){ return function(){ tourStopAudio(); rec(a,b,w); T.next.push(w); T.i += 2; T.done++; nextDuel(); }; }
   var ca = mkCard(a), cb = mkCard(b);
   [ [ca,a],[cb,b] ].forEach(function(x){
+    x[0].addEventListener("click", pop);
     x[0].addEventListener("click", pick(x[1]));
-    x[0].addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(x[1])(); } });
+    x[0].addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pop(); pick(x[1])(); } });
     var h=document.createElement("span"); h.className="pickhint"; h.textContent="Choisir"; x[0].appendChild(h);
   });
   var vs = document.createElement("div"); vs.className="vs"; vs.textContent="VS";
@@ -620,7 +642,55 @@ function nextDuel(){
   q.addEventListener("click", function(){ tourStopAudio(); $("tour").classList.add("hide"); $("end").classList.remove("hide"); window.scrollTo(0,0); });
   $("tctrl").appendChild(q);
 }
+/* ===== tableau du tournoi (bracket) ===== */
+function bname(it){ return it.n || it.title || ""; }
+function rec(a,b,w){
+  T.node = T.node || new Map();
+  var na = T.node.get(a) || {leaf:a}, nb = T.node.get(b) || {leaf:b};
+  T.node.set(w, {a:na, b:nb, w:w, r:T.rnd});
+}
+function showBracket(champ){
+  var old = document.getElementById("bracket"); if(old) old.remove();
+  var root = T.node && T.node.get(champ); if(!root) return;
+  var R = root.r, SL = 26, W = 120, G = 20, CW = 170, PAD = 14, TOP = 14;
+  var COL = W+G, half = R*COL, TW = 2*half + CW;
+  var NS = "http://www.w3.org/2000/svg", out = [];
+  function ys(e, cur){ if(e.a){ var ya = ys(e.a,cur), yb = ys(e.b,cur); e._y = (ya+yb)/2; } else { e._y = cur.v; cur.v += SL; } return e._y; }
+  var cl = {v:0}, cr = {v:0}; ys(root.a, cl); ys(root.b, cr);
+  var hL = cl.v, hR = cr.v, H = Math.max(hL,hR);
+  function shift(e, d){ e._y += d; if(e.a){ shift(e.a,d); shift(e.b,d); } }
+  shift(root.a, (H-hL)/2 + TOP); shift(root.b, (H-hR)/2 + TOP);
+  var VH = H + TOP + PAD;
+  function pos(c, side){ var a = side==="L" ? c*COL : TW - c*COL; return {a:a, b: side==="L" ? a+W : a-W}; }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  function cut(s,n){ return s.length>n ? s.slice(0,n-1)+"…" : s; }
+  function line(x1,y1,x2,y2,win){ out.push('<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+(win?'lw':'ln')+'"/>'); }
+  function draw(e, p, side){
+    var c = p.r-1, P = pos(c, side), y = e._y, item = e.leaf || e.w, win = (p.w === item), nm = bname(item);
+    line(P.a, y, P.b, y, win);
+    var tx = side==="L" ? P.a+4 : P.a-4;
+    out.push('<text x="'+tx+'" y="'+(y-5)+'" text-anchor="'+(side==="L"?"start":"end")+'" class="'+(win?'tw':'tt')+'"><title>'+esc(nm)+'</title>'+esc(cut(nm,17))+'</text>');
+    if(e.a){
+      draw(e.a, e, side); draw(e.b, e, side);
+      var Q = pos(e.r-1, side);
+      line(Q.b, e.a._y, Q.b, e.b._y, true);
+      line(Q.b, y, P.a, y, true);
+    }
+  }
+  draw(root.a, root, "L"); draw(root.b, root, "R");
+  var yc = (root.a._y + root.b._y)/2, cx = half + CW/2;
+  var Lj = pos(R-1,"L").b, Rj = pos(R-1,"R").b, mL = half + 8, mR = half + CW - 8;
+  out.push('<path class="lw" d="M'+Lj+' '+root.a._y+' H'+(Lj+G/2)+' V'+yc+' H'+mL+'" fill="none"/>');
+  out.push('<path class="lw" d="M'+Rj+' '+root.b._y+' H'+(Rj-G/2)+' V'+yc+' H'+mR+'" fill="none"/>');
+  out.push('<rect x="'+mL+'" y="'+(yc-34)+'" width="'+(mR-mL)+'" height="68" class="champbox"/>');
+  out.push('<text x="'+cx+'" y="'+(yc-10)+'" text-anchor="middle" class="ct1">🏆 GAGNANT</text>');
+  out.push('<text x="'+cx+'" y="'+(yc+14)+'" text-anchor="middle" class="ct2"><title>'+esc(bname(champ))+'</title>'+esc(cut(bname(champ),17))+'</text>');
+  var box = document.createElement("div"); box.id = "bracket"; box.className = "bracketbox";
+  box.innerHTML = '<h2>Tableau du tournoi</h2><p>Les noms en gras et en bleu sont ceux que tu as gardés à chaque duel.</p><div class="bscroll"><svg xmlns="'+NS+'" style="width:100%;height:auto;min-width:'+Math.round(TW*0.7)+'px" viewBox="0 0 '+TW+' '+VH+'" role="img" aria-label="Tableau du tournoi">'+out.join("")+'</svg></div>';
+  $("tour").appendChild(box);
+}
 function champion(w){
+  showBracket(w);
   tourStopAudio();
   $("tkick").textContent = "Grand gagnant"; $("thead").textContent = "🏆 Ton champion";
   $("tsub").textContent = "Après "+T.total+" duels, voici celui qui reste.";

@@ -189,6 +189,19 @@ body:has(.card.playing) .eq i{animation:eq .9s ease-in-out infinite}
 .cov img{object-position:50% 18%}
 .dcard .cov{max-width:min(200px,22vh)}
 @media(max-width:760px){.dcard .cov{max-width:min(170px,24vh)}}
+
+.bracketbox{margin:34px auto 0;padding:18px;background:#fff;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.bracketbox h2{margin:0 0 4px;font-size:1.5rem;text-transform:uppercase}
+.bracketbox p{margin:0 0 12px;font-size:.9rem}
+.bscroll{overflow-x:auto;padding-bottom:8px}
+.bscroll svg{display:block;margin:0 auto;max-width:none}
+.bscroll .ln{stroke:#9a9a9a;stroke-width:2}
+.bscroll .lw{stroke:var(--blue);stroke-width:3}
+.bscroll text{font-family:"Space Grotesk",system-ui,sans-serif;font-size:12px;fill:#444}
+.bscroll .tw{font-weight:700;fill:var(--blue)}
+.bscroll .champbox{fill:#ffe14d;stroke:#0d0d0d;stroke-width:4}
+.bscroll .ct1{font-family:"Archivo Black",sans-serif;font-size:12px;fill:#0d0d0d}
+.bscroll .ct2{font-family:"Archivo Black",sans-serif;font-size:14px;fill:#0d0d0d}
 </style>
 </head>
 <body>
@@ -238,6 +251,12 @@ body:has(.card.playing) .eq i{animation:eq .9s ease-in-out infinite}
 </div>
 <div class="confetti" id="confetti" aria-hidden="true"></div>
 <script>
+/* son « pop bulle » quand on choisit */
+var __ac=null;
+function pop(){try{var c=__ac=__ac||new (window.AudioContext||window.webkitAudioContext)();if(c.state==="suspended")c.resume();
+var o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type="sine";o.frequency.setValueAtTime(500,t);o.frequency.exponentialRampToValueAtTime(1000,t+.12);
+g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.17)}catch(e){}}
+
 var ROSTER = [{"n": "Céline Dion", "q": "Céline Dion", "r": 1}, {"n": "Ginette Reno", "q": "Ginette Reno", "r": 2}, {"n": "Robert Charlebois", "q": "Robert Charlebois", "r": 3}, {"n": "Gilles Vigneault", "q": "Gilles Vigneault", "r": 4}, {"n": "Félix Leclerc", "q": "Félix Leclerc", "r": 5}, {"n": "Diane Dufresne", "q": "Diane Dufresne", "r": 6}, {"n": "Beau Dommage", "q": "Beau Dommage", "r": 7}, {"n": "Les Cowboys Fringants", "q": "Les Cowboys Fringants", "r": 8}, {"n": "Éric Lapointe", "q": "Éric Lapointe", "r": 9}, {"n": "Claude Dubois", "q": "Claude Dubois", "r": 10}, {"n": "Jean-Pierre Ferland", "q": "Jean-Pierre Ferland", "r": 11}, {"n": "Daniel Bélanger", "q": "Daniel Bélanger", "r": 12}, {"n": "Jean Leloup", "q": "Jean Leloup", "r": 13}, {"n": "Marie-Mai", "q": "Marie-Mai", "r": 14}, {"n": "Charlotte Cardin", "q": "Charlotte Cardin", "r": 15}, {"n": "Richard Desjardins", "q": "Richard Desjardins", "r": 16}, {"n": "Offenbach", "q": "Offenbach", "r": 17}, {"n": "Harmonium", "q": "Harmonium", "r": 18}, {"n": "Les Colocs", "q": "Les Colocs", "r": 19}, {"n": "Lara Fabian", "q": "Lara Fabian", "r": 20}, {"n": "Garou", "q": "Garou", "r": 21}, {"n": "Isabelle Boulay", "q": "Isabelle Boulay", "r": 22}, {"n": "Roch Voisine", "q": "Roch Voisine", "r": 23}, {"n": "Marjo", "q": "Marjo", "r": 24}, {"n": "Michel Louvain", "q": "Michel Louvain", "r": 25}, {"n": "Mario Pelchat", "q": "Mario Pelchat", "r": 26}, {"n": "Paul Piché", "q": "Paul Piché", "r": 27}, {"n": "Vincent Vallières", "q": "Vincent Vallières", "r": 28}, {"n": "Kaïn", "q": "Kaïn", "r": 29}, {"n": "Les Trois Accords", "q": "Les Trois Accords", "r": 30}, {"n": "Kevin Parent", "q": "Kevin Parent", "r": 31}, {"n": "Ariane Moffatt", "q": "Ariane Moffatt", "r": 32}, {"n": "Karkwa", "q": "Karkwa", "r": 33}, {"n": "Cœur de pirate", "q": "Cœur de pirate", "r": 34}, {"n": "Hubert Lenoir", "q": "Hubert Lenoir", "r": 35}, {"n": "Roxane Bruneau", "q": "Roxane Bruneau", "r": 36}, {"n": "Pierre Lapointe", "q": "Pierre Lapointe", "r": 37}, {"n": "Richard Séguin", "q": "Richard Séguin", "r": 38}, {"n": "Daniel Lavoie", "q": "Daniel Lavoie", "r": 39}, {"n": "Luc De Larochellière", "q": "Luc De Larochellière", "r": 40}, {"n": "Bruno Pelletier", "q": "Bruno Pelletier", "r": 41}, {"n": "Michel Pagliaro", "q": "Michel Pagliaro", "r": 42}, {"n": "Nanette Workman", "q": "Nanette Workman", "r": 43}, {"n": "Patrick Norman", "q": "Patrick Norman", "r": 44}, {"n": "René Simard", "q": "René Simard", "r": 45}, {"n": "Marc Dupré", "q": "Marc Dupré", "r": 46}, {"n": "Renée Martel", "q": "Renée Martel", "r": 47}, {"n": "Les Respectables", "q": "Les Respectables", "r": 48}, {"n": "Michèle Richard", "q": "Michèle Richard", "r": 49}, {"n": "Pierre Lalonde", "q": "Pierre Lalonde", "r": 50}];
 var $ = function(id){return document.getElementById(id)};
 function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
@@ -340,6 +359,7 @@ function confetti(){
   setTimeout(function(){ box.innerHTML = ""; }, 7500);
 }
 function startTour(n){
+  var __b=document.getElementById("bracket"); if(__b) __b.remove();
   clearTimeout(bannerTimer); $("banner").classList.remove("show"); $("confetti").innerHTML = "";
   var items = ROSTER.slice(0,n);
   items.slice(0,12).forEach(lookup);
@@ -365,11 +385,12 @@ function renderDuel(){
   $("tsub").textContent = "Clique sur l’artiste que tu sauves.";
   $("tprog").style.width = (T.done/T.total*100)+"%";
   var D = $("duel"); D.innerHTML = ""; D.style.gridTemplateColumns = ""; $("tctrl").innerHTML = "";
-  function pick(w,l){ return function(){ T.next.push(w); T.runner = l; T.i += 2; T.done++; nextDuel(); }; }
+  function pick(w,l){ return function(){ rec(a,b,w); T.next.push(w); T.runner = l; T.i += 2; T.done++; nextDuel(); }; }
   var ca = mkCard(a), cb = mkCard(b);
   [ [ca,a,b],[cb,b,a] ].forEach(function(x){
+    x[0].addEventListener("click", pop);
     x[0].addEventListener("click", pick(x[1],x[2]));
-    x[0].addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(x[1],x[2])(); } });
+    x[0].addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pop(); pick(x[1],x[2])(); } });
     var h=document.createElement("span"); h.className="pickhint"; h.textContent="Sauver"; x[0].appendChild(h);
   });
   var vs = document.createElement("div"); vs.className="vs"; vs.textContent="VS";
@@ -378,7 +399,55 @@ function renderDuel(){
   q.addEventListener("click", function(){ $("tour").classList.add("hide"); $("intro").classList.remove("hide"); window.scrollTo(0,0); });
   $("tctrl").appendChild(q);
 }
+/* ===== tableau du tournoi (bracket) ===== */
+function bname(it){ return it.n || it.title || ""; }
+function rec(a,b,w){
+  T.node = T.node || new Map();
+  var na = T.node.get(a) || {leaf:a}, nb = T.node.get(b) || {leaf:b};
+  T.node.set(w, {a:na, b:nb, w:w, r:T.rnd});
+}
+function showBracket(champ){
+  var old = document.getElementById("bracket"); if(old) old.remove();
+  var root = T.node && T.node.get(champ); if(!root) return;
+  var R = root.r, SL = 26, W = 120, G = 20, CW = 170, PAD = 14, TOP = 14;
+  var COL = W+G, half = R*COL, TW = 2*half + CW;
+  var NS = "http://www.w3.org/2000/svg", out = [];
+  function ys(e, cur){ if(e.a){ var ya = ys(e.a,cur), yb = ys(e.b,cur); e._y = (ya+yb)/2; } else { e._y = cur.v; cur.v += SL; } return e._y; }
+  var cl = {v:0}, cr = {v:0}; ys(root.a, cl); ys(root.b, cr);
+  var hL = cl.v, hR = cr.v, H = Math.max(hL,hR);
+  function shift(e, d){ e._y += d; if(e.a){ shift(e.a,d); shift(e.b,d); } }
+  shift(root.a, (H-hL)/2 + TOP); shift(root.b, (H-hR)/2 + TOP);
+  var VH = H + TOP + PAD;
+  function pos(c, side){ var a = side==="L" ? c*COL : TW - c*COL; return {a:a, b: side==="L" ? a+W : a-W}; }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  function cut(s,n){ return s.length>n ? s.slice(0,n-1)+"…" : s; }
+  function line(x1,y1,x2,y2,win){ out.push('<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+(win?'lw':'ln')+'"/>'); }
+  function draw(e, p, side){
+    var c = p.r-1, P = pos(c, side), y = e._y, item = e.leaf || e.w, win = (p.w === item), nm = bname(item);
+    line(P.a, y, P.b, y, win);
+    var tx = side==="L" ? P.a+4 : P.a-4;
+    out.push('<text x="'+tx+'" y="'+(y-5)+'" text-anchor="'+(side==="L"?"start":"end")+'" class="'+(win?'tw':'tt')+'"><title>'+esc(nm)+'</title>'+esc(cut(nm,17))+'</text>');
+    if(e.a){
+      draw(e.a, e, side); draw(e.b, e, side);
+      var Q = pos(e.r-1, side);
+      line(Q.b, e.a._y, Q.b, e.b._y, true);
+      line(Q.b, y, P.a, y, true);
+    }
+  }
+  draw(root.a, root, "L"); draw(root.b, root, "R");
+  var yc = (root.a._y + root.b._y)/2, cx = half + CW/2;
+  var Lj = pos(R-1,"L").b, Rj = pos(R-1,"R").b, mL = half + 8, mR = half + CW - 8;
+  out.push('<path class="lw" d="M'+Lj+' '+root.a._y+' H'+(Lj+G/2)+' V'+yc+' H'+mL+'" fill="none"/>');
+  out.push('<path class="lw" d="M'+Rj+' '+root.b._y+' H'+(Rj-G/2)+' V'+yc+' H'+mR+'" fill="none"/>');
+  out.push('<rect x="'+mL+'" y="'+(yc-34)+'" width="'+(mR-mL)+'" height="68" class="champbox"/>');
+  out.push('<text x="'+cx+'" y="'+(yc-10)+'" text-anchor="middle" class="ct1">🏆 GAGNANT</text>');
+  out.push('<text x="'+cx+'" y="'+(yc+14)+'" text-anchor="middle" class="ct2"><title>'+esc(bname(champ))+'</title>'+esc(cut(bname(champ),17))+'</text>');
+  var box = document.createElement("div"); box.id = "bracket"; box.className = "bracketbox";
+  box.innerHTML = '<h2>Tableau du tournoi</h2><p>Les noms en gras et en bleu sont ceux que tu as gardés à chaque duel.</p><div class="bscroll"><svg xmlns="'+NS+'" style="width:100%;height:auto;min-width:'+Math.round(TW*0.7)+'px" viewBox="0 0 '+TW+' '+VH+'" role="img" aria-label="Tableau du tournoi">'+out.join("")+'</svg></div>';
+  $("tour").appendChild(box);
+}
 function champion(w){
+  showBracket(w);
   $("tkick").textContent = "Grand gagnant"; $("thead").textContent = "🏆 Ton artiste sauvé";
   $("tsub").textContent = "Après "+T.total+" duels, il ne reste que lui ou elle.";
   $("tprog").style.width = "100%";
