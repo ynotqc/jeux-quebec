@@ -627,7 +627,7 @@ function nextDuel(){
   $("tsub").textContent = "Clique sur celui que tu préfères.";
   $("tprog").style.width = (T.done/T.total*100)+"%";
   var D = $("duel"); D.innerHTML = ""; $("tctrl").innerHTML = "";
-  function pick(w){ return function(){ tourStopAudio(); rec(a,b,w); T.next.push(w); T.i += 2; T.done++; nextDuel(); }; }
+  function pick(w){ return function(){ tourStopAudio(); snap(a,b,w); rec(a,b,w); T.next.push(w); T.i += 2; T.done++; nextDuel(); }; }
   var ca = mkCard(a), cb = mkCard(b);
   [ [ca,a],[cb,b] ].forEach(function(x){
     x[0].addEventListener("click", pop);
@@ -639,6 +639,7 @@ function nextDuel(){
   D.appendChild(ca); D.appendChild(vs); D.appendChild(cb);
   var q = document.createElement("button"); q.className="ghost"; q.textContent="Quitter le tournoi";
   q.addEventListener("click", function(){ tourStopAudio(); $("tour").classList.add("hide"); $("end").classList.remove("hide"); window.scrollTo(0,0); });
+  $("tctrl").appendChild(undoBtn());
   $("tctrl").appendChild(q);
 }
 /* ===== tableau du tournoi (bracket) ===== */
@@ -647,6 +648,28 @@ function rec(a,b,w){
   T.node = T.node || new Map();
   var na = T.node.get(a) || {leaf:a}, nb = T.node.get(b) || {leaf:b};
   T.node.set(w, {a:na, b:nb, w:w, r:T.rnd});
+}
+/* ===== revenir en arrière dans le tournoi ===== */
+function snap(a,b,w){
+  T.hist = T.hist || [];
+  T.hist.push({round:T.round.slice(), next:T.next.slice(), i:T.i, done:T.done, rnd:T.rnd, runner:T.runner, w:w, prev:(T.node && T.node.get(w))});
+}
+function undoDuel(){
+  if(!T.hist || !T.hist.length) return;
+  var s = T.hist.pop();
+  T.round = s.round; T.next = s.next; T.i = s.i; T.done = s.done; T.rnd = s.rnd; T.runner = s.runner;
+  if(s.prev) T.node.set(s.w, s.prev); else if(T.node) T.node.delete(s.w);
+  var b = document.getElementById("bracket"); if(b) b.remove();
+  var cf = document.getElementById("confetti"); if(cf) cf.innerHTML = "";
+  var r = document.getElementById("runner"); if(r) r.classList.add("hide");
+  var D = $("duel"); if(D) D.style.gridTemplateColumns = "";
+  nextDuel();
+}
+function undoBtn(){
+  var u = document.createElement("button"); u.className = "ghost"; u.textContent = "← Changer mon dernier choix";
+  u.disabled = !(T.hist && T.hist.length);
+  u.addEventListener("click", undoDuel);
+  return u;
 }
 function showBracket(champ){
   var old = document.getElementById("bracket"); if(old) old.remove();
@@ -697,7 +720,7 @@ function champion(w){
   var D = $("duel"); D.innerHTML = ""; D.style.gridTemplateColumns = "1fr";
   var c = mkCard(w); c.className += " champ"; c.removeAttribute("role"); c.tabIndex=-1;
   D.appendChild(c);
-  var C = $("tctrl"); C.innerHTML = "";
+  var C = $("tctrl"); C.innerHTML = ""; C.appendChild(undoBtn());
   var again = document.createElement("button"); again.textContent="Refaire un tournoi"; again.addEventListener("click", function(){ D.style.gridTemplateColumns=""; startTour(); });
   var back = document.createElement("button"); back.className="ghost"; back.textContent="Retour à ma liste"; back.addEventListener("click", function(){ D.style.gridTemplateColumns=""; $("tour").classList.add("hide"); $("end").classList.remove("hide"); window.scrollTo(0,0); });
   C.appendChild(again); C.appendChild(back);
