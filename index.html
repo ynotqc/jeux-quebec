@@ -2,457 +2,227 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Sauve 1 chanson – Édition Québec</title>
+<title>Jeux québécois – Sauve 1 chanson, Sauve 1 film</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Archivo+Black&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#081030;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.11);--ink:#f6f2e9;--mute:#a8b3d8;--line:rgba(255,255,255,.14);--blue:#8fb2ff;--blue-soft:rgba(143,178,255,.2);--gold:#f5b93a;--gold2:#ffd98a;--r:20px;color-scheme:dark}
+:root{--bg:#ffe14d;--ink:#0d0d0d;--white:#fff;--blue:#3b5bff;--pink:#ff6bb5;--green:#2ee59d;--sh:6px 6px 0 var(--ink);color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{min-height:100vh;color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;
-  background:radial-gradient(900px 620px at 8% -8%,#2358d6 0%,transparent 62%),radial-gradient(760px 560px at 105% 108%,rgba(245,185,58,.24),transparent 62%),radial-gradient(600px 500px at 50% 50%,rgba(60,40,140,.25),transparent 70%),var(--bg);background-attachment:fixed}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-header,main{position:relative;z-index:1}
-h1,.year,.y{font-family:"Fraunces",Georgia,serif}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:500;font-size:17px;line-height:1.4}
+h1,h2,h3,.year,.y,.vs,.bt{font-family:"Archivo Black","Space Grotesk",system-ui,sans-serif;font-weight:400}
+a{color:inherit}
+.hide{display:none!important}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 
 /* barre du haut */
-.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:12px 22px;background:rgba(8,16,48,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:baseline;gap:10px}
-.mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1200;font-size:1.2rem;align-self:center}
-.brand b{font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:1.15rem;letter-spacing:-.3px}
-.brand em{font-style:normal;color:var(--mute);font-size:.85rem}
-.vol{margin-left:auto;display:flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--mute);font-size:.85rem}
-.vol input{width:120px;-webkit-appearance:none;appearance:none;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));outline-offset:6px}
-.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--gold);cursor:pointer}
-.vol input::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--gold);cursor:pointer}
-#volv{min-width:2ch;text-align:right;color:var(--ink);font-weight:700}
-
-main{max-width:1040px;margin:0 auto;padding:26px 20px 40px}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 22px;background:#fff;border-bottom:4px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{display:grid;place-items:center;width:38px;height:38px;background:var(--blue);color:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:1.1rem}
+.brand b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:1.15rem;text-transform:uppercase;letter-spacing:-.01em}
+.brand em{font-style:normal;font-weight:700;font-size:.85rem;background:var(--pink);border:2px solid var(--ink);padding:1px 8px}
+.vol{margin-left:auto;display:flex;align-items:center;gap:10px;padding:6px 12px;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:700;font-size:.9rem}
+.vol input{width:110px;-webkit-appearance:none;appearance:none;height:10px;background:var(--green);border:3px solid var(--ink);outline-offset:6px}
+.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:22px;background:var(--pink);border:3px solid var(--ink);cursor:pointer}
+.vol input::-moz-range-thumb{width:12px;height:16px;border-radius:0;background:var(--pink);border:3px solid var(--ink);cursor:pointer}
+#volv{min-width:2ch;text-align:right}
+.home{margin-left:auto;text-decoration:none;font-weight:700;font-size:.9rem;padding:8px 14px;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:.1s}
+.vol+.home{margin-left:12px}
+.home:hover{transform:translate(-1px,-1px);background:var(--pink)}
+main{max-width:1060px;margin:0 auto;padding:26px 20px 50px}
 
 /* boutons */
-button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:13px 26px;font-weight:700;color:#1a1200;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 10px 26px rgba(245,185,58,.28);transition:transform .15s,box-shadow .15s,opacity .15s}
-button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 14px 30px rgba(245,185,58,.36)}
-button:active:not(:disabled){transform:translateY(0)}
-button.ghost{color:var(--ink);background:var(--panel);box-shadow:none;border:1px solid var(--line)}
-button.ghost:hover:not(:disabled){background:var(--panel2);box-shadow:none}
-button:disabled{opacity:.4;cursor:not-allowed}
-button.big{padding:17px 34px;font-size:1.08rem}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.hide{display:none!important}
+button{font:inherit;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:.95rem;text-transform:uppercase;letter-spacing:.01em;cursor:pointer;padding:13px 24px;background:var(--blue);color:#fff;border:4px solid var(--ink);border-radius:0;box-shadow:var(--sh);transition:transform .1s,box-shadow .1s,background .1s}
+button:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+button:active:not(:disabled){transform:translate(5px,5px);box-shadow:1px 1px 0 var(--ink)}
+button.ghost{background:#fff;color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+button.big{padding:17px 32px;font-size:1.1rem}
 
-/* accueil */
+/* accueil des jeux */
+.top{text-align:center;padding:24px 0 0}
+.top h1{margin:20px 0}
+.top .lead{margin-left:auto;margin-right:auto}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:34px}
+.gcard{display:flex;flex-direction:column;gap:10px;padding:22px;background:#fff;color:var(--ink);text-decoration:none;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.gcard:nth-child(1){background:var(--pink)}.gcard:nth-child(2){background:var(--blue);color:#fff}.gcard:nth-child(3){background:var(--green)}.gcard:nth-child(4){background:#fff}
+.gcard:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--ink)}
+.gcard:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.gcard .ic{display:grid;place-items:center;width:68px;height:68px;background:#fff;border:3px solid var(--ink);font-size:2rem;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.gcard h2{margin:6px 0 0;font-size:1.5rem;line-height:1.05;text-transform:uppercase}
+.gcard p{margin:0;font-size:1rem}
+.gcard .go{margin-top:auto;align-self:flex-start;font-weight:700;text-transform:uppercase;border-bottom:4px solid currentColor}
+
+/* pages d'introduction de chaque jeu */
 .hero{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center;min-height:calc(100vh - 150px)}
-.kicker{display:inline-block;margin:0 0 16px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--gold2);font-size:.82rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
-.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:.98;letter-spacing:-2.5px;margin:0 0 18px;font-weight:800}
-.hero h1 span{background:linear-gradient(100deg,var(--gold2),var(--gold) 55%,#ff8a4a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:1.1rem;color:var(--mute);max-width:52ch;margin:0 0 26px}
-.steps{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.steps li{padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--panel);font-size:.9rem;color:var(--mute)}
-.steps b{display:block;color:var(--ink);font-family:"Fraunces",Georgia,serif;font-size:1.5rem;color:var(--gold)}
-.note{margin:22px 0 0;font-size:.82rem;color:var(--mute);max-width:60ch}
-.disc{justify-self:center;width:min(78vw,380px);aspect-ratio:1;border-radius:50%;position:relative;animation:spin 9s linear infinite;
-  background:radial-gradient(circle,transparent 0 22%,rgba(255,255,255,.05) 22.5% 23%,transparent 23.5%),repeating-radial-gradient(circle,#14161f 0 2px,#232634 3px 4px),#111;
-  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 6px #0b0d14,0 0 0 1px rgba(255,255,255,.08)}
-.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 20%,rgba(255,255,255,.16) 28%,transparent 36% 70%,rgba(255,255,255,.1) 78%,transparent 86%)}
-.lab{position:absolute;inset:32%;border-radius:50%;display:grid;place-items:center;font-size:clamp(2.2rem,8vw,4rem);color:#1a1200;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold) 60%,#c4731b);box-shadow:inset 0 0 0 5px rgba(0,0,0,.12);z-index:2}
-.lab::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#0b0d14;bottom:12%}
+.kicker{display:inline-block;margin:0 0 16px;padding:6px 14px;background:var(--green);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;transform:rotate(-1.5deg)}
+.hero h1,.top h1{font-size:clamp(2.5rem,7.4vw,5rem);line-height:1;text-transform:uppercase;letter-spacing:-.02em;margin:0 0 18px}
+.hero h1 span,.top h1 span{display:inline-block;background:var(--blue);color:#fff;padding:0 .14em;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transform:rotate(-1.5deg)}
+.lead{font-size:1.1rem;max-width:54ch;margin:0 0 26px}
+.pick{margin:0 0 12px;font-weight:700;text-transform:uppercase;font-size:.9rem}
+.starts{display:flex;gap:16px;flex-wrap:wrap}
+.start{flex:1;min-width:150px;max-width:220px;padding:16px 20px;text-align:left;background:#fff;color:var(--ink)}
+.start:nth-child(1){background:var(--pink)}.start:nth-child(2){background:var(--green)}.start:nth-child(3){background:#fff}
+.start b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:1.9rem;line-height:1;letter-spacing:-.02em}
+.start small{display:block;margin-top:6px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:.78rem;text-transform:none}
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.steps li{padding:14px;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:.92rem;font-weight:500}
+.steps b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:1.7rem;color:var(--blue)}
+.note{margin:24px 0 0;font-size:.82rem;max-width:62ch;font-weight:500;padding:10px 12px;background:#fff;border:3px solid var(--ink)}
+.disc{justify-self:center;width:min(78vw,360px);aspect-ratio:1;border-radius:50%;position:relative;border:6px solid var(--ink);box-shadow:10px 10px 0 var(--ink);animation:spin 9s linear infinite;
+ background:repeating-radial-gradient(circle,#161616 0 3px,#2b2b2b 4px 5px)}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 20%,rgba(255,255,255,.2) 28%,transparent 36% 70%,rgba(255,255,255,.12) 78%,transparent 86%)}
+.lab{position:absolute;inset:31%;border-radius:50%;display:grid;place-items:center;font-size:clamp(2rem,7vw,3.6rem);background:var(--pink);border:5px solid var(--ink);z-index:2}
+.lab::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--ink);bottom:12%}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* jeu */
+/* écran de jeu */
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.year{margin:0;font-size:clamp(4.6rem,17vw,9.5rem);font-weight:800;line-height:.86;letter-spacing:-6px;background:linear-gradient(180deg,#fff 10%,var(--gold2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 30px rgba(245,185,58,.25))}
-.meta{margin:0 0 10px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font-size:.88rem}
-.prog{height:10px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:18px 0 6px}
-.prog i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#4f86ff,var(--gold));box-shadow:0 0 16px rgba(245,185,58,.5);transition:width .4s}
-.tl{display:flex;justify-content:space-between;color:var(--mute);font-size:.75rem;letter-spacing:.06em;margin-bottom:18px}
-.now{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:14px 18px;border-radius:18px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px)}
-.status{margin:0;font-weight:500;font-size:1.05rem;min-height:1.5em}
+.year{margin:0;font-size:clamp(4.4rem,16vw,9.5rem);line-height:.9;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:8px 8px 0 var(--ink)}
+.meta{margin:0 0 8px;padding:6px 14px;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:700;font-size:.9rem}
+.prog{height:20px;margin:24px 0 6px;background:#fff;border:4px solid var(--ink);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--blue);border-right:4px solid var(--ink);transition:width .4s}
+.tl{display:flex;justify-content:space-between;font-weight:700;font-size:.8rem;margin-bottom:18px}
+.now{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:12px 16px;background:#fff;border:4px solid var(--ink);box-shadow:var(--sh)}
+.status{margin:0;font-weight:700;font-size:1.1rem;min-height:1.5em}
 .eq{display:flex;align-items:flex-end;gap:3px;height:22px;flex:none}
-.eq i{width:4px;height:5px;border-radius:2px;background:var(--gold)}
+.eq i{width:5px;height:5px;background:var(--ink)}
 body:has(.card.playing) .eq i{animation:eq .9s ease-in-out infinite}
 .eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important}
 @keyframes eq{0%,100%{height:5px}50%{height:22px}}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
-.card{display:none;position:relative;padding:12px 12px 14px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);color:var(--ink);text-align:left;font-weight:400;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
-.card.on{display:block;animation:pop .5s cubic-bezier(.2,.9,.3,1.15) both}
-@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.93)}}
-.card.on:hover{transform:translateY(-4px);background:var(--panel2)}
-.card.playing{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft),0 20px 44px rgba(0,0,0,.4)}
-.card.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,185,58,.32),0 20px 44px rgba(0,0,0,.4)}
-.card.sel::after{content:"★ Ma pick";position:absolute;left:20px;top:20px;z-index:4;padding:3px 10px;border-radius:999px;background:var(--gold);color:#1a1200;font-size:.7rem;font-weight:700}
-.cov{aspect-ratio:1;border-radius:14px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:2.8rem;color:rgba(255,255,255,.8);background:linear-gradient(135deg,#3366ee,#0d1f5c);box-shadow:0 12px 28px rgba(0,0,0,.45)}
-.card:nth-child(5n+2) .cov{background:linear-gradient(135deg,#f5b93a,#b8431a)}
-.card:nth-child(5n+3) .cov{background:linear-gradient(135deg,#27c4a6,#10566b)}
-.card:nth-child(5n+4) .cov{background:linear-gradient(135deg,#d8508f,#4b1d6e)}
-.card:nth-child(5n) .cov{background:linear-gradient(135deg,#8a6df0,#27307f)}
-.cov img{display:block;width:100%;height:100%;object-fit:cover}
-.card.playing .cov::after{content:"";position:absolute;inset:0;background:rgba(4,8,28,.55);z-index:1}
-.card.playing .cov::before{content:"";position:absolute;z-index:2;left:50%;top:50%;width:64%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);animation:vspin 2.2s linear infinite;
-  background:radial-gradient(circle,#0b0d14 0 6%,var(--gold) 7% 20%,#0b0d14 21% 23%,transparent 24%),repeating-radial-gradient(circle,#14161f 0 2px,#262a3a 3px 4px);box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:22px}
+.card{display:none;position:relative;padding:10px;background:#fff;color:var(--ink);text-align:left;font-weight:500;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s;cursor:pointer}
+.card.on{display:block;animation:pop .4s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.94)}}
+.card.on:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.card.playing{background:var(--blue);color:#fff;box-shadow:6px 6px 0 var(--ink),0 0 0 6px var(--pink)}
+.card.sel{background:var(--green);box-shadow:6px 6px 0 var(--ink),0 0 0 6px var(--blue)}
+.card.sel::after{content:"★ MON CHOIX!";position:absolute;left:-8px;top:-14px;z-index:4;padding:3px 10px;background:var(--pink);color:var(--ink);border:3px solid var(--ink);font-family:"Archivo Black",sans-serif;font-size:.78rem;transform:rotate(-5deg)}
+.cov{position:relative;aspect-ratio:1;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;background:var(--pink);border:3px solid var(--ink);color:var(--ink);font-family:"Archivo Black",sans-serif;font-size:1.05rem;line-height:1.1;text-transform:uppercase}
+.card:nth-child(5n+2) .cov{background:#fff}.card:nth-child(5n+3) .cov{background:var(--green)}.card:nth-child(5n+4) .cov{background:var(--blue);color:#fff}.card:nth-child(5n) .cov{background:#ffe14d}
+.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cov span{position:relative;z-index:1}
+.card.playing .cov::after{content:"";position:absolute;inset:0;background:rgba(13,13,13,.6);z-index:2}
+.card.playing .cov::before{content:"";position:absolute;z-index:3;left:50%;top:50%;width:64%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);animation:vspin 2.2s linear infinite;
+ background:radial-gradient(circle,#0d0d0d 0 6%,var(--pink) 7% 22%,#0d0d0d 23% 25%,transparent 26%),repeating-radial-gradient(circle,#161616 0 2px,#2e2e2e 3px 4px);border:3px solid #fff}
 @keyframes vspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-.t{margin:12px 2px 0;font-weight:700;font-size:.98rem;line-height:1.25;overflow-wrap:anywhere}
-.a{margin:2px 2px 0;color:var(--mute);font-size:.85rem;overflow-wrap:anywhere}
-.na{margin:6px 2px 0;color:var(--mute);font-size:.74rem;line-height:1.35}
-.na a{color:var(--blue)!important}
-.na button{background:transparent;color:var(--mute);border:1px solid var(--line);box-shadow:none;font-weight:500}
-.play{position:absolute;right:22px;top:22px;z-index:5;width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:.9rem;box-shadow:0 6px 18px rgba(0,0,0,.5)}
-
-#game .ctrl{position:sticky;bottom:0;z-index:10;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:22px;padding:18px 0 calc(16px + env(safe-area-inset-bottom,0px));background:rgba(8,16,48,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);-webkit-mask-image:linear-gradient(to top,#000 62%,transparent);mask-image:linear-gradient(to top,#000 62%,transparent)}
+.t{margin:12px 2px 0;font-weight:700;font-size:.98rem;line-height:1.2;overflow-wrap:anywhere}
+.a{margin:2px 2px 0;font-size:.85rem;font-weight:500;opacity:.8;overflow-wrap:anywhere}
+.na{margin:6px 2px 0;font-size:.74rem;line-height:1.35}
+.na a{color:var(--blue)!important;font-weight:700}
+.card.playing .na a{color:#fff!important}
+.na button{padding:2px 10px;font-size:.7rem;margin-top:4px;box-shadow:2px 2px 0 var(--ink);border-width:3px}
+.play{position:absolute;right:20px;top:20px;z-index:5;width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:.9rem;background:var(--ink);color:#ffe14d;box-shadow:3px 3px 0 #fff}
+.tr{display:inline-block;margin:8px 2px 0;font-size:.78rem;font-weight:700;text-decoration:none;padding:3px 10px;background:#fff;color:var(--ink);border:3px solid var(--ink)}
+.tr:hover{background:var(--pink)}
+.ctrl{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+#game .ctrl{position:sticky;bottom:0;z-index:10;margin-top:22px;padding:16px 0 calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 70%,transparent)}
 
 /* résumé */
-.endhead{text-align:center;padding:20px 0 10px}
-.endhead h1{margin:6px 0 8px;font-size:clamp(2.2rem,6vw,4rem);letter-spacing:-2px;line-height:1;background:linear-gradient(100deg,var(--gold2),var(--gold) 55%,#ff8a4a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.endhead p{color:var(--mute);margin:0 0 20px}
-.ctrl2{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
-.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
-.row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(8px);transition:background .2s,transform .2s}
-.row:hover{background:var(--panel2);transform:translateY(-2px)}
-.row .y{min-width:3.6rem;font-size:1.55rem;font-weight:800;color:var(--gold);letter-spacing:-1px}
-.row .cov{width:62px;height:62px;flex:none;aspect-ratio:auto;font-size:1.4rem;border-radius:12px}
+.endhead{text-align:center;padding:16px 0 6px}
+.endhead h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1;text-transform:uppercase;letter-spacing:-.02em;margin:10px 0 10px}
+.endhead p{margin:0 0 20px;font-weight:700}
+.ctrl2{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.row{display:flex;align-items:center;gap:14px;padding:12px 14px;background:#fff;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .12s}
+.row:hover{transform:translate(-2px,-2px)}
+.row .y{min-width:3.6rem;font-size:1.5rem;color:var(--blue);letter-spacing:-.02em}
+.row .cov{width:62px;height:62px;flex:none;aspect-ratio:auto;padding:2px;font-size:1.2rem}
 .row .info{flex:1;min-width:0}
-.row .info b{display:block;overflow-wrap:anywhere;line-height:1.25}
-.row .info span{color:var(--mute);font-size:.86rem}
-.row a{color:var(--blue);font-size:.8rem;text-decoration:none;white-space:nowrap;padding:6px 10px;border:1px solid var(--line);border-radius:999px}
-.row a:hover{background:var(--blue-soft)}
-.row button{padding:0;width:38px;height:38px;display:grid;place-items:center;font-size:.85rem}
+.row .info b{display:block;overflow-wrap:anywhere;line-height:1.2}
+.row .info span{font-size:.86rem;opacity:.75}
+.row a{font-size:.8rem;font-weight:700;text-decoration:none;white-space:nowrap;padding:5px 10px;background:#ffe14d;border:3px solid var(--ink)}
+.row a:hover{background:var(--pink)}
+.row button{padding:0;width:40px;height:40px;display:grid;place-items:center;font-size:.8rem;box-shadow:3px 3px 0 var(--ink);border-width:3px}
+.row button.chg{width:auto;height:auto;padding:6px 12px;font-size:.72rem}
+
+/* tournoi */
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center;max-width:840px;margin:12px auto 0}
+.vs{display:grid;place-items:center;width:76px;height:76px;background:var(--blue);color:#fff;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-size:1.6rem;transform:rotate(-8deg)}
+.dcard{position:relative;padding:14px 14px 16px;background:#fff;color:var(--ink);text-align:center;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.duel .dcard:first-child{background:var(--pink)}.duel .dcard:last-child{background:var(--green)}
+.dcard:hover,.dcard:focus-visible{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--ink)}
+.dcard .cov{width:100%;max-width:300px;margin:0 auto;background:#fff;font-size:1.1rem}
+.dcard .t{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:1.15rem;text-transform:uppercase;margin-top:14px}
+.dcard .a{font-size:.9rem}
+.row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.row2 button{padding:6px 14px;font-size:.72rem;box-shadow:3px 3px 0 var(--ink);border-width:3px}
+.row2 a{display:inline-block;padding:6px 14px;font-weight:700;font-size:.78rem;text-decoration:none;background:#fff;color:var(--ink);border:3px solid var(--ink)}
+.row2 a:hover{background:#ffe14d}
+.pickhint{display:inline-block;margin-top:14px;padding:4px 18px;background:var(--ink);color:#fff;font-family:"Archivo Black",sans-serif;font-size:.9rem;text-transform:uppercase}
+.champ{max-width:420px;margin:14px auto 0;background:#ffe14d!important;box-shadow:10px 10px 0 var(--ink),0 0 0 6px var(--pink);cursor:default}
+.champ:hover{transform:none;box-shadow:10px 10px 0 var(--ink),0 0 0 6px var(--pink)}
+.runner{margin:26px auto 0;text-align:center;font-weight:700}
+.banner{position:fixed;inset:0;z-index:50;display:none;place-items:center;text-align:center;padding:24px;background:var(--blue);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 22px,transparent 22px 44px);cursor:pointer}
+.banner.show{display:grid;animation:bfade .3s both}
+.banner.final{background-color:var(--pink)}
+.banner .bk{display:inline-block;padding:6px 16px;background:#ffe14d;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:700;text-transform:uppercase;font-size:.85rem;transform:rotate(-2deg);animation:bup .5s .1s both}
+.banner .bt{margin:20px 0 0;font-size:clamp(3rem,12vw,8rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:8px 8px 0 var(--ink);animation:bpop .8s .2s cubic-bezier(.2,.9,.3,1.25) both}
+.banner .bl{width:min(420px,70vw);height:12px;margin:24px auto 0;background:#ffe14d;border:4px solid var(--ink);animation:bgrow .8s .5s both}
+.banner .bs{margin:18px 0 0;font-weight:700;font-size:1.4rem;color:#fff;text-shadow:2px 2px 0 var(--ink);animation:bup .6s .6s both}
+.banner.final .bs{color:var(--ink);text-shadow:none}
+.banner .bh{margin:24px 0 0;font-size:.8rem;font-weight:700;color:var(--ink);animation:bup .6s 1s both}
+@keyframes bfade{from{opacity:0}}
+@keyframes bup{from{opacity:0;transform:translateY(16px)}}
+@keyframes bpop{from{opacity:0;transform:scale(.5) rotate(-4deg)}}
+@keyframes bgrow{from{transform:scaleX(0)}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-20px;width:11px;height:18px;border:2px solid var(--ink);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
 
 @media (max-width:760px){
-  .hero{grid-template-columns:1fr;min-height:0;text-align:left}
-  .disc{order:-1;width:min(60vw,240px)}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .disc{order:-1;width:min(56vw,230px)}
   .steps{grid-template-columns:1fr}
   .brand em{display:none}
-  .brand b{white-space:nowrap;font-size:1rem}
-  .bar{padding:10px 14px;gap:10px}
-  .vol input{width:90px}
-  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .bar{padding:10px 14px;gap:10px}.brand b{white-space:nowrap;font-size:1rem}
+  .vol input{width:80px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:16px}
   .list{grid-template-columns:1fr}
-  .year{letter-spacing:-3px}
+  .year{-webkit-text-stroke:3px var(--ink);text-shadow:5px 5px 0 var(--ink)}
+  .duel{grid-template-columns:1fr;gap:14px}.vs{margin:0 auto;width:60px;height:60px;font-size:1.3rem}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="bar">
-  <div class="brand"><span class="mark">⚜</span><b>Sauve 1 chanson</b><em>Édition Québec</em></div>
-  <label class="vol"><span aria-hidden="true">🔊</span><input id="vol" type="range" min="0" max="100" value="70" aria-label="Volume"><span id="volv">70</span></label>
+  <div class="brand"><span class="mark">⚜</span><b>Jeux québécois</b><em>Sauve 1…</em></div>
 </header>
 <main>
-
-<section id="intro" class="hero">
-  <div>
-    <p class="kicker">1970 → 2026 · 57 années · 5 chansons chacune</p>
-    <h1>Une chanson québécoise <span>par année.</span></h1>
-    <p class="lead">Écoute un extrait de 10 secondes de chaque chanson, une à la fois. Quand toutes les chansons de l’année sont passées, tu peux les réécouter, puis tu n’en gardes qu’une seule. À la fin, tu obtiens ta liste.</p>
-    <button id="start" class="big">Commencer en 1970</button>
-    <ul class="steps">
-      <li><b>1</b>Écoute les extraits, un à la fois</li>
-      <li><b>2</b>Réécoute à ton rythme avec ▶</li>
-      <li><b>3</b>Garde une seule chanson par année</li>
-    </ul>
-    <p class="note">Les extraits et les pochettes viennent d’iTunes et demandent une connexion Internet. Les listes viennent de palmarès et de listes de classiques québécois. Chaque année compte 5 chansons.</p>
-  </div>
-  <div class="disc" aria-hidden="true"><div class="lab">⚜</div></div>
-</section>
-
-<section id="game" class="hide">
-  <div class="head">
-    <p class="year" id="year">1970</p>
-    <p class="meta" id="meta"></p>
-  </div>
-  <div class="prog"><i id="prog"></i></div>
-  <div class="tl"><span>1970</span><span>2026</span></div>
-  <div class="now"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><p class="status" id="status"></p></div>
-  <div class="grid" id="grid"></div>
-  <div class="ctrl">
-    <button id="pause" class="ghost">Pause</button>
-    <button id="skip" class="ghost">Passer au suivant</button>
-    <button id="keep" class="hide" disabled>Garder cette chanson</button>
-  </div>
-</section>
-
-<section id="end" class="hide">
-  <div class="endhead">
-    <span class="kicker">Terminé</span>
-    <h1>Ta liste de 1970 à 2026</h1>
-    <p>Une chanson gardée par année.</p>
-    <div class="ctrl2">
-      <button id="copy">Copier la liste</button>
-      <button id="again" class="ghost">Recommencer</button>
-    </div>
-  </div>
-  <div class="list" id="list"></div>
-</section>
-
+  <section class="top">
+    <span class="kicker">Une seule règle : garder un seul choix par année</span>
+    <h1>Qu’est-ce que <span>tu sauves?</span></h1>
+    <p class="lead">Chaque année, on te présente des chansons, des films, des humoristes ou des artistes québécois. Tu n’en gardes qu’un, et tu obtiens ta liste à la fin.</p>
+  </section>
+  <section class="games">
+    <a class="gcard" href="chanson.html">
+      <span class="ic">🎵</span>
+      <h2>Sauve 1 chanson</h2>
+      <p>Écoute des extraits de 10 secondes et garde une chanson québécoise par année, de 1960 à 2026.</p>
+      <span class="go">Jouer →</span>
+    </a>
+    <a class="gcard" href="film.html">
+      <span class="ic">🎬</span>
+      <h2>Sauve 1 film</h2>
+      <p>Regarde cinq affiches par année et garde un film québécois, de 1990 à 2025.</p>
+      <span class="go">Jouer →</span>
+    </a>
+    <a class="gcard" href="humoriste.html">
+      <span class="ic">🎤</span>
+      <h2>Sauve 1 humoriste</h2>
+      <p>Un tournoi de 50 humoristes québécois de tous les temps, duel après duel, jusqu’à un seul gagnant.</p>
+      <span class="go">Jouer →</span>
+    </a>
+    <a class="gcard" href="artiste.html">
+      <span class="ic">🎸</span>
+      <h2>Sauve 1 artiste</h2>
+      <p>Un tournoi de 50 artistes et groupes musicaux québécois de tous les temps, jusqu’à un seul gagnant.</p>
+      <span class="go">Jouer →</span>
+    </a>
+  </section>
 </main>
-<script>
-var RAW = {
-1970:`Robert Charlebois|Ordinaire~Jean-Pierre Ferland|Le petit roi~Yvon Deschamps|Aimons-nous~Renée Claude|Le début d'un temps nouveau~Jean-Pierre Ferland|Le chat du café des artistes~Marc Hamilton|Comme j'ai toujours envie d'aimer~Jacques Michel|Amène-toi chez nous~Jacques Michel|Un nouveau jour va se lever`,
-1971:`Isabelle Pierre|Le temps est bon~Isabelle Pierre|Évangéline~Renée Claude|Tu trouveras la paix~Gilles Vigneault|Les gens de mon pays~Clémence Desrochers|Je ferai un jardin~René Simard|L'oiseau`,
-1972:`Michel Pagliaro|J'entends frapper~Octobre|La maudite machine~Renée Martel|Un amour qui ne veut pas mourir~Willie Lamothe|Mille après mille~Claude Gauthier|Le plus beau voyage~Claude Dubois|Femme de rêve`,
-1973:`Robert Charlebois|Entre deux joints~Gilles Valiquette|La vie en rose~Gilles Valiquette|Je suis cool~Diane Dufresne|J'ai rencontré l'homme de ma vie~Gilles Vigneault|La danse à St-Dilon~Robert Charlebois|Cauchemar`,
-1974:`Beau Dommage|La complainte du phoque en Alaska~Harmonium|Pour un instant~Harmonium|Un musicien parmi tant d'autres~Ginette Reno|T'es mon amour, t'es ma maîtresse~Ginette Reno|Des croissants de soleil~Tex Lecor|La théière~Claude Dubois|L'infidèle~Jean-Pierre Ferland|Qu'est-ce que ça peut ben faire`,
-1975:`Beau Dommage|Harmonie du soir à Châteauguay~Beau Dommage|Le blues d'la métropole~Gilles Vigneault|Gens du pays~Jean Lapointe|C'est dans les chansons~Nicole Martin|Oui paraît-il~Raôul Duguay|La bitt à Tibi~Nanette Workman|Danser danser~Félix Leclerc|Le tour de l'île~Plume Latraverse|Bobépine~Ginette Reno|Un peu plus haut`,
-1976:`Ginette Reno|À ma manière~Robert Charlebois|Je reviendrai à Montréal~Jean Lapointe|Mon oncle Edmond~Boule Noire|Aimes-tu la vie comme moi~Patrick Norman|C'est la saison`,
-1977:`Michel Louvain|La dame en bleu~Paul Piché|Heureux d'un printemps~Paul Piché|Y a pas grand chose dans l'ciel à soir~Offenbach|La voix que j'ai~Diane Dufresne|Chanson pour Elvis`,
-1978:`Claude Dubois|Le blues du businessman~Fabienne Thibeault|Le monde est stone~Offenbach|Mes blues passent pu dans'porte~Boule Noire|Aimer d'amour~1755|CB Buddy~Offenbach|Ayoye`,
-1979:`Diane Dufresne|Hymne à la beauté du monde~Ginette Reno|Je ne suis qu'une chanson~Nicole Martin|Laisse-moi partir~Michèle Richard|Je survivrai~Nanette Workman|Ce soir on danse à Naziland~Fabienne Thibeault|Les uns contre les autres~Offenbach|Câline de blues`,
-1980:`Diane Tell|Si j'étais un homme~Paul Piché|L'escalier~Garolou|La danse de la limonade~Diane Dufresne|Strip tease~Jim Corcoran|D'la bière au ciel`,
-1981:`Nicole Martin|Il était une fois des gens heureux~Corbeau|Illégal~Diane Dufresne|Oxygène~Michel Pagliaro|Travailler~Céline Dion|Ce n'était qu'un rêve~De Cloxx|Caroline`,
-1982:`Céline Dion|D'amour ou d'amitié~Nanette Workman|Call girl~Dolbie Stéréo|Pied de poule~Mario Pelchat|Je suis un chanteur~Céline Dion|Tellement j'ai d'amour~Patrick Zabé|C'est bon pour le moral~Chiffon|État de choc`,
-1983:`Daniel Lavoie|Ils s'aiment~Céline Dion|Mon ami m'a quittée~Robert Charlebois|J't'aime comme un fou~La Bottine Souriante|La Ziguezon~Fernand Gignac|Tu n'as pas quitté mon coeur~Marie-Michèle Desrosiers|Billet ouvert~Christine Lamer|Rêve en bleu~Tess|Le coeur sur la main`,
-1984:`Patrick Norman|Quand on est en amour~Nathalie Simard|L'amour a pris son temps~Martine St-Clair|Il y a de l'amour dans l'air~Céline Dion|Ne me plaignez pas~Martine Chevrier|Toi mon soleil~Pierre Bertrand|Ma blonde m'aime~Beau Flash|New Wave Fever`,
-1985:`Offenbach|Seulement qu'une aventure~Richard Séguin|J'te cherche partout~Richard Séguin|Double vie~The Box|L'affaire Dumoutier~Fabienne Thibeault|Question de feeling~Pierre Bertrand|Un air d'été`,
-1986:`Rock et Belles Oreilles|Le feu sauvage de l'amour~Rock et Belles Oreilles|Arrête de boire~Rock et Belles Oreilles|La chanson de Rock et Belles Oreilles~Martine St-Clair|L'amour est dans tes yeux~Nuance|Vivre dans la nuit`,
-1987:`Marjo|Chats sauvages~Marjo|Amoureuse~Céline Dion|Incognito~Céline Dion|Ma chambre~Marie-Denise Pelletier|Tous les cris, les S.O.S.~Marie-Denise Pelletier|Pour une histoire d'un soir~Michel Rivard|Je voudrais voir la mer`,
-1988:`Gerry Boulet|Toujours vivant~Les BB|Fais attention~Gerry Boulet|Les yeux du coeur~Joe Bocan|Repartir à zéro~Mitsou|Bye bye mon cowboy~Mitsou|La Corrida~Richard Séguin|Journée d'Amérique~Richard Desjardins|Le coeur est un oiseau~Luc De Larochellière|Amère America~Paul Piché|Un château de sable`,
-1989:`Francine Raymond|Pour l'amour qu'il nous reste~Rock et Belles Oreilles|Bonjour la police~Rock et Belles Oreilles|Le trou~Johanne Blouin|Dors Caroline~Martine Chevrier|Danser pour danser~Marie Carmen|T'oublier~Martine Chevrier|Tant qu'on s'aimera~Jim Corcoran|Ton amour est trop lourd`,
-1990:`Richard Desjardins|Tu m'aimes-tu~Luc De Larochellière|Si fragile~Julie Masse|C'est zéro~Marjo|Provocante~Mitsou|Dis-moi, dis-moi~Luc De Larochellière|Sauvez mon âme~Laurence Jalbert|Tomber~Marjo|Je sais je sais~Dan Bigras|Ange animal`,
-1991:`Jean Leloup|1990~Jean Leloup|Isabelle~Ginette Reno|L'essentiel~Céline Dion|L'amour existe encore~Les BB|Donne-moi ma chance~Richard Séguin|Aux portes du matin~Kathleen|Où aller`,
-1992:`Daniel Bélanger|La folie en quatre~Daniel Bélanger|Sèche tes pleurs~Marie Carmen|Entre l'ombre et la lumière~Marie Carmen|L'aigle noir~Dan Bigras|Tue-moi~France D'Amour|Animal~Daniel Bélanger|Opium~France D'Amour|Ça va brasser~Marie Carmen|Donne-toi~Julie Masse|Les idées noires`,
-1993:`Francine Raymond|Y'a les mots~Laurence Jalbert|Corridor~Mario Pelchat|Pleurs dans la pluie~Laurence Jalbert|Encore et encore~Les Colocs|La rue Principale~Kathleen|Ça va bien~Les Colocs|Julie~Les Colocs|Mauvais caractère`,
-1994:`Les BB|Tu ne sauras jamais~Lynda Lemay|Le plus fort c'est mon père~Beau Dommage|Échappé belle~Éric Lapointe|Terre promise~Éric Lapointe|N'importe quoi~France D'Amour|Vivante~Gildor Roy|Une autre chambre d'hôtel~Lynda Lemay|Jamais fidèle~Nanette Workman|Le temps de m'y faire~France D'Amour|Mon frère`,
-1995:`Céline Dion|Pour que tu m'aimes encore~Jean-Pierre Ferland|Une chance qu'on s'a~Marjo|S'il fallait~Kevin Parent|Seigneur~Dan Bigras|Naufrage~Noir Silence|On jase de toi~Dan Bigras|Trois petits cochons~Les Colocs|Bon Yeu~Richard Séguin|Rester debout~Céline Dion|Je sais pas~Marie Carmen|J'ai le blues de vous~Kevin Parent|Boomerang`,
-1996:`Claude Dubois|Si Dieu existe~Jean Leloup|Le monde est à pleurer~Daniel Bélanger|Sortez-moi de moi~Luce Dufault|Soirs de scotch~Jean Leloup|I Lost My Baby~Sylvain Cossette|Que je t'aime~Daniel Bélanger|Les deux printemps~Gaston Mandeville|Le vieux du Bas-du-Fleuve~Fred Fortin|Moisi, moé'ssi~François Pérusse|Snack-bar chez Raymond`,
-1997:`Luce Dufault|Belle ancolie~Claude Dubois|Les petits cailloux~Les frères à ch'val|Mon voisin~Daniel Bélanger|Je fais de moi un homme~Noir Silence|Malade~Kevin Parent|Mother of our child~Gaston Mandeville|Je vis avec~Marie-Denise Pelletier|Partie de loin~Okoumé|Dis-moi pas ça~Bruno Pelletier|Aime~Isabelle Boulay|Tu n'as pas besoin`,
-1998:`Les Colocs|Le répondeur~Les Colocs|Tassez-vous de d'là~Éric Lapointe|Les Boys~Kevin Parent|Fréquenter l'oubli~La Chicane|Calvaire~Céline Dion|S'il suffisait d'aimer~Isabelle Boulay|Je t'oublierai, je t'oublierai~Bruno Pelletier|Le temps des cathédrales~Michel Rivard|Maudit bonheur~Sylvain Lelièvre|Les choses inutiles`,
-1999:`Les Respectables|Amalgame~Les Respectables|Hola décadence~Daniel Boucher|La désise~Éric Lapointe|1-900-XX~Éric Lapointe|Mon ange~Éric Lapointe|Ma gueule~Mario Pelchat|Je n't'aime plus~Nicola Ciccone|L'opéra du mendiant`,
-2000:`Garou|Seul~Isabelle Boulay|Parle-moi~Richard Séguin|M'entends-tu~La Chicane|Tu m'manques~Marie-Chantal Toupin|Comment j'pourrais te l'dire~Martin Deschamps|Comme je suis~Martin Deschamps|Quand~Gabrielle Destroismaisons|Et cetera~Garou|Sous le vent`,
-2001:`Laurence Jalbert|Jeter un sort~Mélanie Renaud|J'm'en veux~Mes Aïeux|Qui nous mène~Sylvain Cossette|Je pense encore à toi~Daniel Bélanger|Rêver mieux~Mara Tremblay|Les aurores`,
-2002:`Les Denis Drolet|Fantastique~Les Respectables|Ma vie à l'heure~Marc Déry|Ostie qu'y s'lève tard~Dany Bédar|Faire la paix avec l'amour~Dany Bédar|Voyeur~Véronic Dicaire|Feel Happy~Longue Distance|Mes 18 ans~France D'Amour|Je n'irai pas ailleurs~Corneille|Parce qu'on vient de loin~Corneille|Ensemble`,
-2003:`Andrée Watters|Si exceptionnel~Marie-Chantal Toupin|Maudit bordel~Marie-Chantal Toupin|Soirée de fille~Mes Aïeux|Ton père est un croche~Annie Major-Matte|Feu de paille~Jean-François Breau|Seulement l'amour~Nicola Ciccone|J't'aime tout court~Caroline Néron|C'est juste d'l'amour~Les Trois Accords|Hawaïenne`,
-2004:`Les Cowboys Fringants|Les étoiles filantes~Les Trois Accords|Saskatchewan~Loco Locass|Libérez-nous des libéraux~Marie-Mai|Rien~Audrey|Même les anges~Marie-Mai|Encore une nuit~Marie-Élaine Thibert|Le ciel est à moi~Boom Desjardins|Pour te voir~Charles Dubé|Un ciel pour le soleil~Dobacaracol|Étrange`,
-2005:`Ariane Moffatt|Montréal~Hugo Lapointe|Célibataire~Kaïn|Embarque ma belle~Kaïn|Comme dans l'temps~Vincent Vallières|Le bord de l'eau~Marc Dupré|Voyager vers toi~Annie Villeneuve|Un ange qui passe~Sébastien Lacombe|Allez~Éric Lapointe|Loadé comme un gun`,
-2006:`Mes Aïeux|Dégénérations~Pierre Lapointe|Deux par deux rassemblés~Pierre Lapointe|Qu'en est-il de la chance~Vulgaires Machins|Compter les corps~Malajube|Pâte filo~Cindy Daniel|Sous une pluie d'étoiles~Dumas|Alors alors`,
-2007:`3 gars su'l sofa|À la plage~Marie-Mai|Qui prendra ma place~Marie-Mai|Mentir~Marie-Mai|Emmène-moi~Marie-Pier Perreault|J'oublierai~Alfa Rococo|Les jours de pluie~Marilou|Danser sur la lune~Tricot Machine|Super ordinaire`,
-2008:`Les Cowboys Fringants|Tant qu'on aura de l'amour~Les Dales Hawerchuk|À soir on sort~Karkwa|Oublie pas~Cœur de pirate|Comme des enfants~Éric Lapointe|Belle dans'tête~Audrey Gagnon|Toi, tu m'aimes~Étienne Drapeau|Je t'aimerai~Marie-Chantal Toupin|La guerre est finie~Ariane Moffatt|Je veux tout`,
-2009:`Vincent Vallières|On va s'aimer encore~Damien Robitaille|Mot de passe~Damien Robitaille|Homme autonome~Marie-Mai|C'est moi~Les Trois Accords|Dans mon corps~Annie Villeneuve|Ce soir~Marie-Chantal Toupin|Naître~Stefie Shock|Montuno, Baby`,
-2010:`Marie-Mai|Déjà loin~Éric Lapointe|Jusqu'au bout~Dumas|Le bonheur~Maxime Landry|Cache-cache~Karkwa|Marie tu pleures~Hugo Lapointe|Malheureux~Hugo Lapointe|Que tu m'aimes trop~Karkwa|Le pyromane~Loco Locass|Hymne à Québec~William Deslauriers|Je lève mon verre~William Deslauriers|Recommencer tout à zéro`,
-2011:`Cœur de pirate|Place de la République~Cœur de pirate|Adieu~Marie-Mai|Comme avant~Simple Plan|Jet Lag~Kaïn|Ailleurs ou ici~Ingrid St-Pierre|Ficelles~Alain-François|Prendre le champ`,
-2012:`Les Appendices|Courts su'l top~Les Trois Accords|J'aime ta grand-mère~Loco Locass|Le but~Louis-Jean Cormier|Tout le monde en même temps~David Jalbert|Souvenirs d'enfance~Fanny Bloom|Annie~Karim Ouellet|L'amour~Keith Kouna|Batiscan~Avec pas d'casque|La journée qui s'en vient est flambant neuve`,
-2013:`Alex Nevsky|On leur a fait croire~Alex Nevsky|Les coloriés~Kaïn|La bonne franquette~Les soeurs Boulay|Mappemonde~Marc Dupré|Nous sommes les mêmes~Samian|Les mots~Alexandre Poulin|Souffler sur les braises~Alex Nevsky|La bête lumineuse~Vincent Vallières|L'amour c'est pas pour les peureux`,
-2014:`Patrice Michaud|Mécanique générale~Patrice Michaud|Le feu de chaque jour~Marie-Mai|Conscience~Alexandre Désilets|Crime parfait~Automat|Au pays des mirages~Hôtel Morphée|Dernier jour~Jérôme Couture|Comme on attend le printemps~Marc Dupré|Ton départ~Olivier Dion|Sortir de l'ombre~Couturier|Comme un seul homme`,
-2015:`2Frères|Nous autres~Galaxie|Dragon~Les soeurs Boulay|Fais-moi un show de boucane~2Frères|M'aimerais-tu pareil~Pierre Lapointe|Je déteste ma vie~Cœur de pirate|Crier tout bas~Ariane Moffatt|Debout~King Melrose|Ne me laisse pas tomber~LGS|Le temps s'arrête~Caravane|Maxyme`,
-2016:`Émile Bilodeau|J'en ai plein mon cass~Sara Dufour|Chez nous c'est Ski-Doo~King Melrose|Ça se danse~Alexe|Couleurs~Alexe|Placebo~Alaclair Ensemble|Ça que c'tait`,
-2017:`2Frères|Léo Gagné~Andréanne A. Malette|Fou~Tire le coyote|Le ciel est backorder~Andréanne A. Malette|Ici et ailleurs~Amélie Hall|Le chemin des ressources~Gabrielle Goulet|Juste toi~King Melrose|Libre de s'aimer~Loud|Toutes les femmes savent danser~Charlotte Cardin|Main Girl`,
-2018:`Hubert Lenoir|Fille de personne II~Koriass|Cinq à sept~Les Louanges|Pitou~Andie Duquette|À jamais~Audrey Gagnon|L'ombre de toi`,
-2019:`Bleu Jeans Bleu|Coton ouaté~Kaïn|Yé midi kek part~Les Cowboys Fringants|L'Amérique pleure~Les Cowboys Fringants|Sur mon épaule~Noir Silence|Tiens ma bière~Maxime Landry|Il faudra bien s'aimer`,
-2020:`FouKi|Copilote~Marie-Chantal Toupin|Je continuerai~Roxane Bruneau|À ma manière~Léa Jarry|À deux~Ludovick Bourgeois|Que sera ma vie~Roxane Bruneau|Aime-moi encore~Zagata|Minuit trop tard~Roxane Bruneau|C'est n'importe quoi~Lynda Lemay|Le monde`,
-2021:`Clay and Friends|Bouge ton thang~Jérôme 50|Tokébakicitte~Noir Silence|Ensemble pour de vrai~Salebarbes|Gagner sa vie~Salebarbes|Good Lord~Salebarbes|Gin à l'eau salée~Sara Dufour|Chic-chocs~Alex Burger|Sweet Montérégie~Eli Rose|Évidemment~Rêve|Ctrl + Alt + Del`,
-2022:`Alicia Moffet|Lullaby~Charlotte Cardin|Meaningless~Roxane Bruneau|Partout~Les Trois Accords|Vol à l'étalage~Rymz|J'ai pas l'time`,
-2023:`Roxane Bruneau|Côté passager~Aliocha Schneider|Ensemble~Charlotte Cardin|Feel Good~Charlotte Cardin|Confetti~Éléonore Lagacé|Elle s'en fout~Fredz|Le stade~Clodelle|Loin de moi`,
-2024:`Billie du Page|Fake Friends~Eli Rose|Lala~Annie Villeneuve|Être moi~Souldia|Ceci n'est pas une chanson triste~Jay Scøtt|Woodstock`,
-2025:`Charlotte Cardin|Tant pis pour elle~Fredz|L'amour est un jeu~Roxane Bruneau|Hold Me Close~Mentana|Temps de chien~Raffy|Prendre le temps~Cœur de pirate|Mélancolie~Marie-Mai|Combien de temps~Jay Scøtt|On my way~Krystel Mongeau|Dans tes bras`,
-2026:`Bleu Jeans Bleu|Scotch et poches~Charlotte Cardin|The Way We Touch~Gabriel Fredette|Le bon choix~William Cloutier|Où on dansait autrefois~Jean-François Pauzé|Puisqu'il faut~Arpin Lépine|Chance~Jean-François Pauzé|Emmêlé dans ses ch'veux~Les Trois Accords|Toujours les vacances~Charlotte Cardin|Poursuite~Céline Dion|Bonjour, pardon, merci`
-};
-var YEARS = Object.keys(RAW).map(Number).sort(function(a,b){return a-b});
-var SONGS = {};
-YEARS.forEach(function(y){ SONGS[y] = RAW[y].split("~").map(function(s){var p=s.split("|");return {a:p[0],t:p[1]}}).slice(0,5); });
-
-var $ = function(id){return document.getElementById(id)};
-var audio = new Audio(); audio.volume = .7; audio.preload = "auto";
-var cache = {}, picks = [], yi = 0, songs = [], metas = [], shown = 0, cur = -1, sel = -1, phase = "intro", token = 0, endCb = null, runId = 0;
-
-function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
-function toks(s){return norm(s).split(" ").filter(function(w){return w.length>2||/^\d+$/.test(w)})}
-function frac(want, have){ if(!want.length) return 1; var h=" "+norm(have)+" "; var n=0; want.forEach(function(w){ if(h.indexOf(w)>-1) n++; }); return n/want.length; }
-
-/* pistes corrigées à la main : clé "artiste|titre" -> numéro de la piste trouvée à garder (0 = la 1re, 1 = la 2e) */
-var START = {"Isabelle Pierre|Le temps est bon":1};
-var jid = 0;
-function jsonp(url){
-  return new Promise(function(res,rej){
-    var cb = "__it"+(++jid), s = document.createElement("script");
-    var t = setTimeout(function(){ cleanup(); rej(new Error("timeout")); }, 8000);
-    function cleanup(){ clearTimeout(t); delete window[cb]; s.remove(); }
-    window[cb] = function(d){ cleanup(); res(d); };
-    s.onerror = function(){ cleanup(); rej(new Error("net")); };
-    s.src = url+"&callback="+cb; document.head.appendChild(s);
-  });
-}
-function applyCand(m){ var c=m.cands[m.i]; m.cover=c.cover; m.preview=c.preview; m.label=c.artist+" – "+c.name; }
-function lookup(s){
-  var key = s.a+"|"+s.t;
-  if(cache[key]) return cache[key];
-  cache[key] = (async function(){
-    var tt = toks(s.t), at = toks(s.a), wantT = norm(s.t);
-    var needA = at.length<=2 ? 1 : 0.6;
-    var countries = ["CA","FR"], reached = false, cands = [], seen = {};
-    for(var c=0;c<countries.length;c++){
-      try{
-        var url = "https://itunes.apple.com/search?media=music&entity=song&limit=25&country="+countries[c]+"&term="+encodeURIComponent(s.a+" "+s.t);
-        var j = await jsonp(url); reached = true;
-        (j.results||[]).forEach(function(x){
-          if(!x.previewUrl || seen[x.previewUrl]) return;
-          var nt = norm(x.trackName), tf = frac(tt, x.trackName), af = frac(at, x.artistName+" "+(x.collectionArtistName||""));
-          if(tf<0.8 || af<needA) return;
-          var sc = tf + af*2;
-          if(nt===wantT) sc += 1;
-          if(/(live|karaoke|tribute|hommage|instrumental|remix|cover|made famous)/.test(nt+" "+norm(x.collectionName)) && !/(live|karaoke|tribute|hommage|instrumental|remix|cover)/.test(wantT)) sc -= 1.5;
-          seen[x.previewUrl]=1;
-          cands.push({score:sc, cover:(x.artworkUrl100||"").replace("100x100","400x400"), preview:x.previewUrl, name:x.trackName, artist:x.artistName});
-        });
-      }catch(e){}
-      if(cands.length) break;
-    }
-    if(!cands.length) return {ok:false, net:!reached};
-    cands.sort(function(p,q){return q.score-p.score});
-    var m = {ok:true, cands:cands.slice(0,6), i:(START[key]!=null && cands.length>START[key]) ? START[key] : 0}; applyCand(m); return m;
-  })();
-  return cache[key];
-}
-function yt(s){return "https://www.youtube.com/results?search_query="+encodeURIComponent(s.a+" "+s.t)}
-
-/* --- audio --- */
-audio.addEventListener("timeupdate", function(){ if(endCb && audio.currentTime>=10) finishClip(); });
-audio.addEventListener("ended", function(){ if(endCb) finishClip(); });
-function finishClip(){ var cb=endCb; endCb=null; audio.pause(); cb&&cb(); }
-function playClip(url, cb){
-  endCb = null; audio.pause();
-  audio.src = url; audio.currentTime = 0; endCb = cb;
-  var p = audio.play(); if(p&&p.catch) p.catch(function(){ /* lecture refusée */ });
-}
-function stopAudio(){ endCb=null; audio.pause(); }
-
-$("vol").addEventListener("input", function(e){ audio.volume = e.target.value/100; $("volv").textContent = e.target.value; });
-
-/* --- jeu --- */
-function buildGrid(){
-  var g = $("grid"); g.innerHTML = "";
-  songs.forEach(function(s,i){
-    var d = document.createElement("div"); d.className="card"; d.id="c"+i; d.tabIndex=-1;
-    d.innerHTML = '<div class="cov"><span>♪</span></div><div class="t"></div><div class="a"></div><div class="na"></div>';
-    d.querySelector(".t").textContent = s.t; d.querySelector(".a").textContent = s.a;
-    d.addEventListener("click", function(){ if(phase==="choose") select(i); });
-    g.appendChild(d);
-  });
-}
-function showMatch(i){
-  var m=metas[i], card=$("c"+i), na=card.querySelector(".na");
-  if(m.ok){
-    na.innerHTML=""; var sp=document.createElement("span"); sp.textContent="Extrait : "+m.label+" "; na.appendChild(sp);
-    var b=document.createElement("button"); b.className="ghost"; b.style.cssText="padding:2px 10px;font-size:.75rem;margin-top:4px"; b.textContent="Mauvaise piste ?";
-    b.addEventListener("click", function(e){ e.stopPropagation(); wrongTrack(i); });
-    na.appendChild(b);
-  } else {
-    var pb=card.querySelector(".play"); if(pb) pb.remove();
-    na.innerHTML = (m.net ? 'Connexion à iTunes impossible' : 'Extrait indisponible') + ' · <a href="'+yt(songs[i])+'" target="_blank" rel="noopener" style="color:var(--blue)">chercher sur YouTube</a>';
-  }
-}
-function setCover(i){
-  var m = metas[i], card = $("c"+i); if(!card) return;
-  if(m.ok && m.cover){
-    var img = new Image(); img.alt = "Pochette de "+songs[i].t; img.src = m.cover;
-    img.onload = function(){ var cv=card.querySelector(".cov"); cv.innerHTML=""; cv.appendChild(img); };
-  }
-  showMatch(i);
-}
-function wrongTrack(i){
-  var m=metas[i], my=runId, wasCur=(cur===i && phase==="listen");
-  m.i++;
-  if(m.i>=m.cands.length){ m.ok=false; m.net=false; stopAudio(); mark(-1); var cv=$("c"+i).querySelector(".cov"); cv.innerHTML="<span>♪</span>"; showMatch(i); if(wasCur) setTimeout(function(){ if(my===runId) next(my); },1500); return; }
-  applyCand(m); setCover(i);
-  mark(i);
-  playClip(m.preview, function(){ if(wasCur) next(my); else mark(-1); });
-}
-function addPlayBtn(i){
-  var card=$("c"+i); if(card.querySelector(".play")||!metas[i].ok) return;
-  var b=document.createElement("button"); b.className="play"; b.textContent="▶"; b.setAttribute("aria-label","Écouter "+songs[i].t);
-  b.addEventListener("click", function(e){ e.stopPropagation(); replay(i); });
-  card.appendChild(b);
-}
-function mark(i){ document.querySelectorAll(".card").forEach(function(c,k){ c.classList.toggle("playing", k===i); }); }
-
-async function startYear(){
-  var my = ++runId; stopAudio();
-  var y = YEARS[yi];
-  songs = SONGS[y]; metas = []; shown = 0; cur = -1; sel = -1; phase = "loading";
-  $("year").textContent = y;
-  $("meta").textContent = "Année "+(yi+1)+" sur "+YEARS.length+" · "+songs.length+" chanson"+(songs.length>1?"s":"");
-  $("prog").style.width = (yi/YEARS.length*100)+"%";
-  $("status").textContent = "Chargement des extraits…";
-  $("keep").classList.add("hide"); $("pause").classList.remove("hide"); $("skip").classList.remove("hide");
-  buildGrid();
-  metas = await Promise.all(songs.map(lookup));
-  if(my!==runId) return;
-  /* précharger l'année suivante */
-  if(yi+1<YEARS.length) SONGS[YEARS[yi+1]].forEach(lookup);
-  phase = "listen"; next(my);
-}
-function next(my){
-  if(my!==runId) return;
-  if(shown>=songs.length){ endListen(); return; }
-  var i = shown++; cur = i;
-  var card=$("c"+i); card.classList.add("on"); setCover(i); mark(i);
-  $("status").textContent = "Écoute "+(i+1)+" sur "+songs.length+" : "+songs[i].t;
-  $("pause").textContent = "Pause";
-  var m = metas[i];
-  if(m.ok){ playClip(m.preview, function(){ next(my); }); }
-  else { stopAudio(); setTimeout(function(){ if(my===runId && cur===i && phase==="listen") next(my); }, 2500); }
-}
-function endListen(){
-  phase = "choose"; cur=-1; mark(-1); stopAudio();
-  $("status").textContent = "Réécoute avec ▶ puis choisis la chanson à garder.";
-  $("pause").classList.add("hide"); $("skip").classList.add("hide");
-  $("keep").classList.remove("hide"); $("keep").disabled = true;
-  songs.forEach(function(s,i){ addPlayBtn(i); });
-  document.querySelectorAll(".card").forEach(function(c){ c.style.cursor="pointer"; });
-}
-function replay(i){
-  select(i); mark(i);
-  playClip(metas[i].preview, function(){ mark(-1); });
-}
-function select(i){
-  sel = i;
-  document.querySelectorAll(".card").forEach(function(c,k){ c.classList.toggle("sel", k===i); });
-  $("keep").disabled = false;
-  $("keep").textContent = "Garder « "+songs[i].t+" »";
-}
-$("keep").addEventListener("click", function(){
-  if(sel<0) return;
-  var m = metas[sel];
-  picks.push({year:YEARS[yi], a:songs[sel].a, t:songs[sel].t, cover:m.ok?m.cover:"", preview:m.ok?m.preview:""});
-  yi++;
-  if(yi>=YEARS.length) showEnd(); else startYear();
-});
-$("pause").addEventListener("click", function(){
-  if(phase!=="listen") return;
-  if(audio.paused){ audio.play(); $("pause").textContent="Pause"; } else { audio.pause(); $("pause").textContent="Reprendre"; }
-});
-$("skip").addEventListener("click", function(){
-  if(phase!=="listen") return;
-  var my = runId; endCb=null; audio.pause(); next(my);
-});
-$("start").addEventListener("click", function(){
-  /* débloque l'audio avec un clic */
-  audio.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="; audio.play().catch(function(){});
-  $("intro").classList.add("hide"); $("game").classList.remove("hide"); yi=0; picks=[]; startYear();
-});
-
-function showEnd(){
-  stopAudio(); runId++;
-  $("game").classList.add("hide"); $("end").classList.remove("hide"); window.scrollTo(0,0);
-  var L = $("list"); L.innerHTML = "";
-  picks.forEach(function(p){
-    var r = document.createElement("div"); r.className="row";
-    var cov = '<div class="cov">'+(p.cover?'':'♪')+'</div>';
-    r.innerHTML = '<div class="y"></div>'+cov+'<div class="info"><b></b><span></span></div>';
-    r.querySelector(".y").textContent = p.year;
-    r.querySelector("b").textContent = p.t; r.querySelector("span").textContent = p.a;
-    if(p.cover){ var im=new Image(); im.alt=""; im.src=p.cover; im.onload=function(){var cv=r.querySelector(".cov");cv.innerHTML="";cv.appendChild(im)}; }
-    if(p.preview){ var b=document.createElement("button"); b.className="ghost"; b.textContent="▶"; b.addEventListener("click", function(){ playClip(p.preview, null); }); r.appendChild(b); }
-    var a=document.createElement("a"); a.href=yt(p); a.target="_blank"; a.rel="noopener"; a.textContent="YouTube"; r.appendChild(a);
-    L.appendChild(r);
-  });
-}
-$("copy").addEventListener("click", function(){
-  var txt = picks.map(function(p){return p.year+" – "+p.a+" – "+p.t}).join("\n");
-  var done = function(){ $("copy").textContent = "Liste copiée"; setTimeout(function(){$("copy").textContent="Copier la liste"},2000); };
-  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function(){ prompt("Copie la liste :", txt); }); else prompt("Copie la liste :", txt);
-});
-$("again").addEventListener("click", function(){ stopAudio(); $("end").classList.add("hide"); $("game").classList.remove("hide"); yi=0; picks=[]; startYear(); });
-</script>
 </body>
 </html>

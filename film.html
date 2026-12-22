@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Sauve 1 film – Édition Québec</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe14d;--ink:#0d0d0d;--white:#fff;--blue:#3b5bff;--pink:#ff6bb5;--green:#2ee59d;--sh:6px 6px 0 var(--ink);color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:500;font-size:17px;line-height:1.4}
+h1,h2,h3,.year,.y,.vs,.bt{font-family:"Archivo Black","Space Grotesk",system-ui,sans-serif;font-weight:400}
+a{color:inherit}
+.hide{display:none!important}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+
+/* barre du haut */
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 22px;background:#fff;border-bottom:4px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{display:grid;place-items:center;width:38px;height:38px;background:var(--blue);color:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:1.1rem}
+.brand b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:1.15rem;text-transform:uppercase;letter-spacing:-.01em}
+.brand em{font-style:normal;font-weight:700;font-size:.85rem;background:var(--pink);border:2px solid var(--ink);padding:1px 8px}
+.vol{margin-left:auto;display:flex;align-items:center;gap:10px;padding:6px 12px;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:700;font-size:.9rem}
+.vol input{width:110px;-webkit-appearance:none;appearance:none;height:10px;background:var(--green);border:3px solid var(--ink);outline-offset:6px}
+.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:22px;background:var(--pink);border:3px solid var(--ink);cursor:pointer}
+.vol input::-moz-range-thumb{width:12px;height:16px;border-radius:0;background:var(--pink);border:3px solid var(--ink);cursor:pointer}
+#volv{min-width:2ch;text-align:right}
+.home{margin-left:auto;text-decoration:none;font-weight:700;font-size:.9rem;padding:8px 14px;background:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:.1s}
+.vol+.home{margin-left:12px}
+.home:hover{transform:translate(-1px,-1px);background:var(--pink)}
+main{max-width:1060px;margin:0 auto;padding:26px 20px 50px}
+
+/* boutons */
+button{font:inherit;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:.95rem;text-transform:uppercase;letter-spacing:.01em;cursor:pointer;padding:13px 24px;background:var(--blue);color:#fff;border:4px solid var(--ink);border-radius:0;box-shadow:var(--sh);transition:transform .1s,box-shadow .1s,background .1s}
+button:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+button:active:not(:disabled){transform:translate(5px,5px);box-shadow:1px 1px 0 var(--ink)}
+button.ghost{background:#fff;color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+button.big{padding:17px 32px;font-size:1.1rem}
+
+/* accueil des jeux */
+.top{text-align:center;padding:24px 0 0}
+.top h1{margin:20px 0}
+.top .lead{margin-left:auto;margin-right:auto}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:34px}
+.gcard{display:flex;flex-direction:column;gap:10px;padding:22px;background:#fff;color:var(--ink);text-decoration:none;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.gcard:nth-child(1){background:var(--pink)}.gcard:nth-child(2){background:var(--blue);color:#fff}.gcard:nth-child(3){background:var(--green)}.gcard:nth-child(4){background:#fff}
+.gcard:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--ink)}
+.gcard:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.gcard .ic{display:grid;place-items:center;width:68px;height:68px;background:#fff;border:3px solid var(--ink);font-size:2rem;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.gcard h2{margin:6px 0 0;font-size:1.5rem;line-height:1.05;text-transform:uppercase}
+.gcard p{margin:0;font-size:1rem}
+.gcard .go{margin-top:auto;align-self:flex-start;font-weight:700;text-transform:uppercase;border-bottom:4px solid currentColor}
+
+/* pages d'introduction de chaque jeu */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:center;min-height:calc(100vh - 150px)}
+.kicker{display:inline-block;margin:0 0 16px;padding:6px 14px;background:var(--green);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;transform:rotate(-1.5deg)}
+.hero h1,.top h1{font-size:clamp(2.5rem,7.4vw,5rem);line-height:1;text-transform:uppercase;letter-spacing:-.02em;margin:0 0 18px}
+.hero h1 span,.top h1 span{display:inline-block;background:var(--blue);color:#fff;padding:0 .14em;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transform:rotate(-1.5deg)}
+.lead{font-size:1.1rem;max-width:54ch;margin:0 0 26px}
+.pick{margin:0 0 12px;font-weight:700;text-transform:uppercase;font-size:.9rem}
+.starts{display:flex;gap:16px;flex-wrap:wrap}
+.start{flex:1;min-width:150px;max-width:220px;padding:16px 20px;text-align:left;background:#fff;color:var(--ink)}
+.start:nth-child(1){background:var(--pink)}.start:nth-child(2){background:var(--green)}.start:nth-child(3){background:#fff}
+.start b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:1.9rem;line-height:1;letter-spacing:-.02em}
+.start small{display:block;margin-top:6px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:.78rem;text-transform:none}
+.steps{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.steps li{padding:14px;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:.92rem;font-weight:500}
+.steps b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:1.7rem;color:var(--blue)}
+.note{margin:24px 0 0;font-size:.82rem;max-width:62ch;font-weight:500;padding:10px 12px;background:#fff;border:3px solid var(--ink)}
+.disc{justify-self:center;width:min(78vw,360px);aspect-ratio:1;border-radius:50%;position:relative;border:6px solid var(--ink);box-shadow:10px 10px 0 var(--ink);animation:spin 9s linear infinite;
+ background:repeating-radial-gradient(circle,#161616 0 3px,#2b2b2b 4px 5px)}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 20%,rgba(255,255,255,.2) 28%,transparent 36% 70%,rgba(255,255,255,.12) 78%,transparent 86%)}
+.lab{position:absolute;inset:31%;border-radius:50%;display:grid;place-items:center;font-size:clamp(2rem,7vw,3.6rem);background:var(--pink);border:5px solid var(--ink);z-index:2}
+.lab::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--ink);bottom:12%}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* écran de jeu */
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.year{margin:0;font-size:clamp(4.4rem,16vw,9.5rem);line-height:.9;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:8px 8px 0 var(--ink)}
+.meta{margin:0 0 8px;padding:6px 14px;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:700;font-size:.9rem}
+.prog{height:20px;margin:24px 0 6px;background:#fff;border:4px solid var(--ink);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--blue);border-right:4px solid var(--ink);transition:width .4s}
+.tl{display:flex;justify-content:space-between;font-weight:700;font-size:.8rem;margin-bottom:18px}
+.now{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:12px 16px;background:#fff;border:4px solid var(--ink);box-shadow:var(--sh)}
+.status{margin:0;font-weight:700;font-size:1.1rem;min-height:1.5em}
+.eq{display:flex;align-items:flex-end;gap:3px;height:22px;flex:none}
+.eq i{width:5px;height:5px;background:var(--ink)}
+body:has(.card.playing) .eq i{animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important}
+@keyframes eq{0%,100%{height:5px}50%{height:22px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:22px}
+.card{display:none;position:relative;padding:10px;background:#fff;color:var(--ink);text-align:left;font-weight:500;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:transform .12s,box-shadow .12s,background .12s;cursor:pointer}
+.card.on{display:block;animation:pop .4s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.94)}}
+.card.on:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.card.playing{background:var(--blue);color:#fff;box-shadow:6px 6px 0 var(--ink),0 0 0 6px var(--pink)}
+.card.sel{background:var(--green);box-shadow:6px 6px 0 var(--ink),0 0 0 6px var(--blue)}
+.card.sel::after{content:"★ MON CHOIX!";position:absolute;left:-8px;top:-14px;z-index:4;padding:3px 10px;background:var(--pink);color:var(--ink);border:3px solid var(--ink);font-family:"Archivo Black",sans-serif;font-size:.78rem;transform:rotate(-5deg)}
+.cov{position:relative;aspect-ratio:1;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;background:var(--pink);border:3px solid var(--ink);color:var(--ink);font-family:"Archivo Black",sans-serif;font-size:1.05rem;line-height:1.1;text-transform:uppercase}
+.card:nth-child(5n+2) .cov{background:#fff}.card:nth-child(5n+3) .cov{background:var(--green)}.card:nth-child(5n+4) .cov{background:var(--blue);color:#fff}.card:nth-child(5n) .cov{background:#ffe14d}
+.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cov span{position:relative;z-index:1}
+.card.playing .cov::after{content:"";position:absolute;inset:0;background:rgba(13,13,13,.6);z-index:2}
+.card.playing .cov::before{content:"";position:absolute;z-index:3;left:50%;top:50%;width:64%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);animation:vspin 2.2s linear infinite;
+ background:radial-gradient(circle,#0d0d0d 0 6%,var(--pink) 7% 22%,#0d0d0d 23% 25%,transparent 26%),repeating-radial-gradient(circle,#161616 0 2px,#2e2e2e 3px 4px);border:3px solid #fff}
+@keyframes vspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.t{margin:12px 2px 0;font-weight:700;font-size:.98rem;line-height:1.2;overflow-wrap:anywhere}
+.a{margin:2px 2px 0;font-size:.85rem;font-weight:500;opacity:.8;overflow-wrap:anywhere}
+.na{margin:6px 2px 0;font-size:.74rem;line-height:1.35}
+.na a{color:var(--blue)!important;font-weight:700}
+.card.playing .na a{color:#fff!important}
+.na button{padding:2px 10px;font-size:.7rem;margin-top:4px;box-shadow:2px 2px 0 var(--ink);border-width:3px}
+.play{position:absolute;right:20px;top:20px;z-index:5;width:42px;height:42px;padding:0;display:grid;place-items:center;font-size:.9rem;background:var(--ink);color:#ffe14d;box-shadow:3px 3px 0 #fff}
+.tr{display:inline-block;margin:8px 2px 0;font-size:.78rem;font-weight:700;text-decoration:none;padding:3px 10px;background:#fff;color:var(--ink);border:3px solid var(--ink)}
+.tr:hover{background:var(--pink)}
+.ctrl{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+#game .ctrl{position:sticky;bottom:0;z-index:10;margin-top:22px;padding:16px 0 calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 70%,transparent)}
+
+/* résumé */
+.endhead{text-align:center;padding:16px 0 6px}
+.endhead h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1;text-transform:uppercase;letter-spacing:-.02em;margin:10px 0 10px}
+.endhead p{margin:0 0 20px;font-weight:700}
+.ctrl2{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px}
+.row{display:flex;align-items:center;gap:14px;padding:12px 14px;background:#fff;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .12s}
+.row:hover{transform:translate(-2px,-2px)}
+.row .y{min-width:3.6rem;font-size:1.5rem;color:var(--blue);letter-spacing:-.02em}
+.row .cov{width:62px;height:62px;flex:none;aspect-ratio:auto;padding:2px;font-size:1.2rem}
+.row .info{flex:1;min-width:0}
+.row .info b{display:block;overflow-wrap:anywhere;line-height:1.2}
+.row .info span{font-size:.86rem;opacity:.75}
+.row a{font-size:.8rem;font-weight:700;text-decoration:none;white-space:nowrap;padding:5px 10px;background:#ffe14d;border:3px solid var(--ink)}
+.row a:hover{background:var(--pink)}
+.row button{padding:0;width:40px;height:40px;display:grid;place-items:center;font-size:.8rem;box-shadow:3px 3px 0 var(--ink);border-width:3px}
+.row button.chg{width:auto;height:auto;padding:6px 12px;font-size:.72rem}
+
+/* tournoi */
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center;max-width:840px;margin:12px auto 0}
+.vs{display:grid;place-items:center;width:76px;height:76px;background:var(--blue);color:#fff;border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-size:1.6rem;transform:rotate(-8deg)}
+.dcard{position:relative;padding:14px 14px 16px;background:#fff;color:var(--ink);text-align:center;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.duel .dcard:first-child{background:var(--pink)}.duel .dcard:last-child{background:var(--green)}
+.dcard:hover,.dcard:focus-visible{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--ink)}
+.dcard .cov{width:100%;max-width:300px;margin:0 auto;background:#fff;font-size:1.1rem}
+.dcard .t{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:1.15rem;text-transform:uppercase;margin-top:14px}
+.dcard .a{font-size:.9rem}
+.row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.row2 button{padding:6px 14px;font-size:.72rem;box-shadow:3px 3px 0 var(--ink);border-width:3px}
+.row2 a{display:inline-block;padding:6px 14px;font-weight:700;font-size:.78rem;text-decoration:none;background:#fff;color:var(--ink);border:3px solid var(--ink)}
+.row2 a:hover{background:#ffe14d}
+.pickhint{display:inline-block;margin-top:14px;padding:4px 18px;background:var(--ink);color:#fff;font-family:"Archivo Black",sans-serif;font-size:.9rem;text-transform:uppercase}
+.champ{max-width:420px;margin:14px auto 0;background:#ffe14d!important;box-shadow:10px 10px 0 var(--ink),0 0 0 6px var(--pink);cursor:default}
+.champ:hover{transform:none;box-shadow:10px 10px 0 var(--ink),0 0 0 6px var(--pink)}
+.runner{margin:26px auto 0;text-align:center;font-weight:700}
+.banner{position:fixed;inset:0;z-index:50;display:none;place-items:center;text-align:center;padding:24px;background:var(--blue);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 22px,transparent 22px 44px);cursor:pointer}
+.banner.show{display:grid;animation:bfade .3s both}
+.banner.final{background-color:var(--pink)}
+.banner .bk{display:inline-block;padding:6px 16px;background:#ffe14d;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:700;text-transform:uppercase;font-size:.85rem;transform:rotate(-2deg);animation:bup .5s .1s both}
+.banner .bt{margin:20px 0 0;font-size:clamp(3rem,12vw,8rem);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-shadow:8px 8px 0 var(--ink);animation:bpop .8s .2s cubic-bezier(.2,.9,.3,1.25) both}
+.banner .bl{width:min(420px,70vw);height:12px;margin:24px auto 0;background:#ffe14d;border:4px solid var(--ink);animation:bgrow .8s .5s both}
+.banner .bs{margin:18px 0 0;font-weight:700;font-size:1.4rem;color:#fff;text-shadow:2px 2px 0 var(--ink);animation:bup .6s .6s both}
+.banner.final .bs{color:var(--ink);text-shadow:none}
+.banner .bh{margin:24px 0 0;font-size:.8rem;font-weight:700;color:var(--ink);animation:bup .6s 1s both}
+@keyframes bfade{from{opacity:0}}
+@keyframes bup{from{opacity:0;transform:translateY(16px)}}
+@keyframes bpop{from{opacity:0;transform:scale(.5) rotate(-4deg)}}
+@keyframes bgrow{from{transform:scaleX(0)}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.confetti i{position:absolute;top:-20px;width:11px;height:18px;border:2px solid var(--ink);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .disc{order:-1;width:min(56vw,230px)}
+  .steps{grid-template-columns:1fr}
+  .brand em{display:none}
+  .bar{padding:10px 14px;gap:10px}.brand b{white-space:nowrap;font-size:1rem}
+  .vol input{width:80px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .list{grid-template-columns:1fr}
+  .year{-webkit-text-stroke:3px var(--ink);text-shadow:5px 5px 0 var(--ink)}
+  .duel{grid-template-columns:1fr;gap:14px}.vs{margin:0 auto;width:60px;height:60px;font-size:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.cov{aspect-ratio:2/3}
+.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.row .cov{width:52px;height:78px;font-size:.5rem}
+.row .cov span{display:none}
+.row .cov:empty::after{content:"🎬";font-size:1.2rem}
+.dcard .cov{max-width:min(230px,32vh)}
+@media(max-width:760px){.dcard .cov{max-width:min(170px,26vh)}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span class="mark">🎬</span><b>Sauve 1 film</b><em>Édition Québec</em></div>
+<a class="home" href="index.html">← Accueil</a>
+</header>
+<main>
+
+<section id="intro" class="hero">
+  <div>
+    <p class="kicker">Cinéma québécois · 5 affiches par année</p>
+    <h1>Un film québécois <span>par année.</span></h1>
+    <p class="lead">Chaque année, cinq affiches de films québécois s’affichent. Tu n’en gardes qu’un seul, puis tu passes à l’année suivante. À la fin, tu obtiens ta liste de films.</p>
+    <p class="pick">Choisis ton point de départ :</p>
+    <div class="starts">
+      <button class="start" data-from="1990"><b>1990</b><small>36 années · recommandé</small></button>
+      <button class="start" data-from="2000"><b>2000</b><small>26 années</small></button>
+      <button class="start" data-from="2010"><b>2010</b><small>16 années</small></button>
+    </div>
+    <ul class="steps">
+      <li><b>1</b>Regarde les 5 affiches de l’année</li>
+      <li><b>2</b>Clique sur le film à garder</li>
+      <li><b>3</b>Change d’avis quand tu veux avec « Année précédente »</li>
+    </ul>
+    <p class="note">Les affiches viennent de Wikipédia et demandent une connexion Internet. Quand une affiche est introuvable, le titre s’affiche à la place. Les listes sont une sélection de films connus; certaines années, surtout avant 2000, comptent moins de 5 films.</p>
+  </div>
+  <div class="disc" aria-hidden="true"><div class="lab">🎬</div></div>
+</section>
+
+<section id="game" class="hide">
+  <div class="head">
+    <p class="year" id="year">1990</p>
+    <p class="meta" id="meta"></p>
+  </div>
+  <div class="prog"><i id="prog"></i></div>
+  <div class="tl"><span id="tl1">1990</span><span id="tl2">2025</span></div>
+  <div class="now"><p class="status" id="status"></p></div>
+  <div class="grid" id="grid"></div>
+  <div class="ctrl">
+    <button id="back" class="ghost hide">← Année précédente</button>
+    <button id="keep" disabled>Garder ce film</button>
+  </div>
+</section>
+
+<section id="end" class="hide">
+  <div class="endhead">
+    <span class="kicker">Terminé</span>
+    <h1 id="endtitle">Ta liste de films</h1>
+    <p>Un film gardé par année.</p>
+    <div class="ctrl2">
+      <button id="tourbtn">⚔ Lancer le tournoi de films</button>
+      <button id="copy" class="ghost">Copier la liste</button>
+      <button id="again" class="ghost">Recommencer</button>
+    </div>
+  </div>
+  <div class="list" id="list"></div>
+</section>
+
+
+<section id="tour" class="hide">
+  <div class="endhead">
+    <span class="kicker" id="tkick">Tournoi</span>
+    <h1 id="thead">Duel</h1>
+    <p id="tsub"></p>
+  </div>
+  <div class="prog"><i id="tprog"></i></div>
+  <div class="duel" id="duel"></div>
+  <div class="ctrl2" id="tctrl" style="margin-top:26px"></div>
+</section>
+</main>
+<script>
+var RAW = {
+1990:`Le Party~Ding et Dong, le film~Rafales~Pas de répit pour Mélanie~Moody Beach`,
+1991:`Nelligan~La Demoiselle sauvage~Le Fabuleux Voyage de l'ange~L'Assassin jouait du trombone~Amoureux fou`,
+1992:`Léolo~Being at Home with Claude~Coyote~La Postière~Ceux qui ont le pas léger meurent sans laisser de traces`,
+1993:`32 films brefs sur Glenn Gould~Cap Tourmente~La Florida~Le Sexe des étoiles~Requiem pour un beau sans-cœur`,
+1994:`Louis 19, le roi des ondes~Octobre~Mon amie Max~Le Vent du Wyoming~Windigo`,
+1995:`Eldorado~Le Confessionnal~Zigrail~Liste noire`,
+1996:`Cosmos~Karmina~Le Polygraphe~Le Sort de l'Amérique~Le Silence des fusils`,
+1997:`Les Boys~J'en suis!~La Comtesse de Bâton Rouge~Le Siège de l'âme~Tu as crié Let Me Go`,
+1998:`Le Violon rouge~Un 32 août sur terre~Les Boys II~2 secondes~Le Cœur au poing`,
+1999:`Post Mortem~Quand je serai parti… vous vivrez encore~Matroni et moi~Emporte-moi~Histoires d'hiver`,
+2000:`Maelström~Les Muses orphelines~La Moitié gauche du frigo~La Beauté de Pandore~Hochelaga`,
+2001:`Les Boys 3~Karmina 2~Un crabe dans la tête~La Loi du cochon~Hôtel des horizons`,
+2002:`Séraphin : un homme et son péché~Le Marais~Le Nèg'~Québec-Montréal~La Turbulence des fluides`,
+2003:`Les Invasions barbares~La Grande Séduction~Gaz Bar Blues~Nez rouge~La Face cachée de la Lune`,
+2004:`Elvis Gratton XXX : La Vengeance d'Elvis Wong~Dans une galaxie près de chez vous~Les Aimants~Camping sauvage~La Peau blanche`,
+2005:`C.R.A.Z.Y.~Maurice Richard~Les Boys 4~Saints-Martyrs-des-Damnés~Familia`,
+2006:`Bon Cop, Bad Cop~Congorama~Un dimanche à Kigali~Cheech~Le Guide de la petite vengeance`,
+2007:`Les 3 P'tits Cochons~Continental, un film sans fusil~J'ai serré la main du diable~Ma tante Aline~Nitro`,
+2008:`Le Banquet~Truffe~Maman est chez le coiffeur~Babine~Cruising Bar 2`,
+2009:`De père en flic~Polytechnique~J'ai tué ma mère~1981~Dédé à travers les brumes`,
+2010:`Incendies~Les Amours imaginaires~10½~Piché : entre ciel et terre~Route 132`,
+2011:`Monsieur Lazhar~Starbuck~Café de Flore~Funkytown~Le Vendeur`,
+2012:`Laurence Anyways~Rebelle~Omertà~L'Affaire Dumont~Inch'Allah`,
+2013:`Gabrielle~Tom à la ferme~Louis Cyr~Vic + Flo ont vu un ours~Le Démantèlement`,
+2014:`Mommy~1987~Tu dors Nicole~Miraculum~Gerontophilia`,
+2015:`Guibord s'en va-t-en guerre~Chorus~Paul à Québec~Les Démons~Ville-Marie`,
+2016:`Juste la fin du monde~Nelly~Boris sans Béatrice~Maudite poutine~Votez Bougon`,
+2017:`Bon Cop Bad Cop 2~Les Rois mongols~Les Affamés~Hochelaga, terre des âmes~Les Faux Tatouages`,
+2018:`La Bolduc~Chien de garde~La Disparition des lucioles~Ma vie avec John F. Donovan~1991`,
+2019:`Antigone~Matthias et Maxime~Il pleuvait des oiseaux~La Femme de mon frère~Menteur`,
+2020:`Les Nôtres~Mafia Inc.~Nadia, Butterfly~La Déesse des mouches à feu~Souterrain`,
+2021:`Maria Chapdelaine~Les Oiseaux ivres~Les Rose~Le Club Vinland`,
+2022:`Les Vedettes~Babysitter~Les Jours heureux~Viking~Falcon Lake`,
+2023:`Les Chambres rouges~Simple comme Sylvain~Le Plongeur~Testament`,
+2024:`Nos belles-sœurs~1995~Le Cyclone de Noël~La Petite et le Vieux~Le Successeur`,
+2025:`Menteuse~Ma belle-mère est une sorcière~Les Furies~Deux femmes en or~Mille secrets, mille dangers`
+};
+var ALL_YEARS = Object.keys(RAW).map(Number).sort(function(a,b){return a-b});
+var YEARS = ALL_YEARS.slice();
+var FILMS = {};
+ALL_YEARS.forEach(function(y){ FILMS[y] = RAW[y].split("~").slice(0,5).map(function(t){return {t:t,y:y}}); });
+
+var $ = function(id){return document.getElementById(id)};
+var editing = null, cache = {}, picks = [], yi = 0, films = [], metas = [], sel = -1, runId = 0;
+
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘]/g,"'").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+var jid = 0;
+function jsonp(url){
+  return new Promise(function(res,rej){
+    var cb = "__wp"+(++jid), s = document.createElement("script");
+    var t = setTimeout(function(){ cleanup(); rej(new Error("timeout")); }, 9000);
+    function cleanup(){ clearTimeout(t); delete window[cb]; s.remove(); }
+    window[cb] = function(d){ cleanup(); res(d); };
+    s.onerror = function(){ cleanup(); rej(new Error("net")); };
+    s.src = url+"&callback="+cb; document.head.appendChild(s);
+  });
+}
+/* cherche l'affiche sur Wikipédia (image principale de la page du film) */
+function lookup(f){
+  var key = f.t+"|"+f.y;
+  if(cache[key]) return cache[key];
+  cache[key] = (async function(){
+    var nt = norm(f.t);
+    try{
+      var url = "https://fr.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=0&gsrlimit=6&gsrsearch="+encodeURIComponent(f.t+" film "+f.y)
+        +"&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1&exlimit=6&exsentences=2";
+      var j = await jsonp(url);
+      var pages = Object.keys((j.query||{}).pages||{}).map(function(k){return j.query.pages[k]}).sort(function(a,b){return a.index-b.index});
+      var best=null, bs=0;
+      pages.forEach(function(p){
+        var pt = norm((p.title||"").replace(/\s*\(.*\)\s*$/,""));
+        if(!(pt===nt || pt.indexOf(nt)===0 || nt.indexOf(pt)===0)) return;
+        var ex = p.extract||"";
+        if(!/film/i.test(ex) || !p.thumbnail) return;
+        var sc = 1;
+        for(var d=-1; d<=1; d++) if(ex.indexOf(String(f.y+d))>-1) sc = 2;
+        if(pt===nt) sc += .5;
+        if(sc>bs){bs=sc;best=p}
+      });
+      if(best) return {ok:true, img:best.thumbnail.source, page:best.title};
+      return {ok:false, net:false};
+    }catch(e){ return {ok:false, net:true}; }
+  })();
+  return cache[key];
+}
+function trailer(f){return "https://www.youtube.com/results?search_query="+encodeURIComponent(f.t+" "+f.y+" film québécois bande-annonce")}
+
+function buildGrid(){
+  var g = $("grid"); g.innerHTML = "";
+  films.forEach(function(f,i){
+    var d = document.createElement("div"); d.className="card on"; d.id="c"+i; d.tabIndex=0; d.setAttribute("role","button");
+    d.innerHTML = '<div class="cov"><span></span></div><div class="t"></div><div class="a"></div><a class="tr" target="_blank" rel="noopener">▶ Bande-annonce</a>';
+    d.querySelector(".cov span").textContent = f.t; d.querySelector(".t").textContent = f.t; d.querySelector(".a").textContent = f.y;
+    d.querySelector(".tr").href = trailer(f);
+    d.querySelector(".tr").addEventListener("click", function(e){ e.stopPropagation(); });
+    d.addEventListener("click", function(){ select(i); });
+    d.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); select(i); } });
+    g.appendChild(d);
+  });
+}
+function setPoster(i){
+  var m = metas[i], card = $("c"+i); if(!card || !m || !m.ok) return;
+  var img = new Image(); img.alt = "Affiche de "+films[i].t; img.src = m.img;
+  img.onload = function(){ var cv=card.querySelector(".cov"); cv.innerHTML=""; cv.appendChild(img); };
+}
+async function startYear(redo){
+  var my = ++runId;
+  var y = YEARS[yi];
+  films = FILMS[y]; metas = []; sel = -1;
+  $("year").textContent = y;
+  $("meta").textContent = "Année "+(yi+1)+" sur "+YEARS.length+" · "+films.length+" film"+(films.length>1?"s":"") + (editing!==null ? " · modification" : "");
+  $("prog").style.width = (yi/YEARS.length*100)+"%";
+  $("status").textContent = "Choisis le film que tu gardes pour "+y+".";
+  $("back").textContent = editing!==null ? "Annuler la modification" : "← Année précédente";
+  $("back").classList.toggle("hide", yi===0 && editing===null);
+  $("keep").disabled = true; $("keep").textContent = "Garder ce film";
+  buildGrid();
+  if(redo){ var k=-1; films.forEach(function(f,i){ if(f.t===redo.t) k=i; }); if(k>=0) select(k); }
+  films.forEach(function(f,i){ lookup(f).then(function(m){ if(my!==runId) return; metas[i]=m; setPoster(i); }); });
+  if(yi+1<YEARS.length) FILMS[YEARS[yi+1]].forEach(lookup);
+}
+function select(i){
+  sel = i;
+  document.querySelectorAll(".card").forEach(function(c,k){ c.classList.toggle("sel", k===i); });
+  $("keep").disabled = false;
+  $("keep").textContent = "Garder « "+films[i].t+" »";
+}
+$("keep").addEventListener("click", function(){
+  if(sel<0) return;
+  var m = metas[sel] || {};
+  var pk = {year:YEARS[yi], t:films[sel].t, img:m.ok?m.img:""};
+  if(editing!==null){ picks[editing] = pk; editing = null; yi = YEARS.length; showEnd(); return; }
+  picks.push(pk);
+  yi++;
+  if(yi>=YEARS.length) showEnd(); else { startYear(); window.scrollTo(0,0); }
+});
+$("back").addEventListener("click", function(){
+  if(editing!==null){ editing = null; yi = YEARS.length; showEnd(); return; }
+  if(yi<=0) return;
+  var prev = picks.pop(); yi--; startYear(prev); window.scrollTo(0,0);
+});
+function editYear(k){
+  editing = k; yi = k;
+  $("end").classList.add("hide"); $("game").classList.remove("hide"); window.scrollTo(0,0);
+  startYear(picks[k]);
+}
+function beginGame(from){
+  YEARS = ALL_YEARS.filter(function(y){ return y>=from; });
+  $("tl1").textContent = YEARS[0]; $("tl2").textContent = YEARS[YEARS.length-1];
+  $("endtitle").textContent = "Ta liste de "+YEARS[0]+" à "+YEARS[YEARS.length-1];
+  $("intro").classList.add("hide"); $("end").classList.add("hide"); $("game").classList.remove("hide");
+  yi=0; picks=[]; editing=null; startYear(); window.scrollTo(0,0);
+}
+document.querySelectorAll(".start").forEach(function(b){ b.addEventListener("click", function(){ beginGame(+b.getAttribute("data-from")); }); });
+function showEnd(){
+  runId++;
+  $("game").classList.add("hide"); $("end").classList.remove("hide"); window.scrollTo(0,0);
+  var L = $("list"); L.innerHTML = "";
+  picks.forEach(function(p,idx){
+    var r = document.createElement("div"); r.className="row";
+    r.innerHTML = '<div class="y"></div><div class="cov"></div><div class="info"><b></b></div>';
+    r.querySelector(".y").textContent = p.year; r.querySelector("b").textContent = p.t;
+    if(p.img){ var im=new Image(); im.alt=""; im.src=p.img; im.onload=function(){var cv=r.querySelector(".cov");cv.innerHTML="";cv.appendChild(im)}; }
+    var cb=document.createElement("button"); cb.className="ghost chg"; cb.textContent="Changer"; cb.addEventListener("click", function(){ editYear(idx); }); r.appendChild(cb);
+    var a=document.createElement("a"); a.href=trailer({t:p.t,y:p.year}); a.target="_blank"; a.rel="noopener"; a.textContent="Bande-annonce"; r.appendChild(a);
+    L.appendChild(r);
+  });
+}
+$("copy").addEventListener("click", function(){
+  var txt = picks.map(function(p){return p.year+" – "+p.t}).join("\n");
+  var done = function(){ $("copy").textContent = "Liste copiée"; setTimeout(function(){$("copy").textContent="Copier la liste"},2000); };
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function(){ prompt("Copie la liste :", txt); }); else prompt("Copie la liste :", txt);
+});
+$("again").addEventListener("click", function(){ runId++; $("end").classList.add("hide"); $("intro").classList.remove("hide"); window.scrollTo(0,0); });
+
+/* ---- tournoi à éliminations directes ---- */
+var T = null;
+function tourMap(p){ return {title:p.t, sub:String(p.year), img:p.img, link:trailer({t:p.t,y:p.year}), linkLabel:"Bande-annonce"}; }
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function tourStopAudio(){ if(typeof stopAudio==="function") stopAudio(); }
+function startTour(){
+  tourStopAudio();
+  var items = picks.map(tourMap);
+  T = {round:shuffle(items), next:[], i:0, total:items.length-1, done:0, rnd:1};
+  $("end").classList.add("hide"); $("tour").classList.remove("hide"); window.scrollTo(0,0);
+  nextDuel();
+}
+function roundName(n){
+  if(n<=2) return "Finale"; if(n<=4) return "Demi-finales"; if(n<=8) return "Quarts de finale";
+  return "Tour "+T.rnd+" · "+n+" en lice";
+}
+function mkCard(it, extraPlay){
+  var c = document.createElement("div"); c.className="dcard"; c.tabIndex=0; c.setAttribute("role","button");
+  c.innerHTML = '<div class="cov"><span></span></div><div class="t"></div><div class="a"></div><div class="row2"></div>';
+  c.querySelector(".cov span").textContent = it.title; c.querySelector(".t").textContent = it.title; c.querySelector(".a").textContent = it.sub;
+  if(it.img){ var im=new Image(); im.alt=it.title; im.src=it.img; im.onload=function(){ var cv=c.querySelector(".cov"); cv.innerHTML=""; cv.appendChild(im); }; }
+  var r = c.querySelector(".row2");
+  if(it.preview){ var b=document.createElement("button"); b.className="ghost"; b.textContent="▶ Écouter"; b.addEventListener("click", function(e){ e.stopPropagation(); playClip(it.preview, function(){}); }); r.appendChild(b); }
+  var a=document.createElement("a"); a.href=it.link; a.target="_blank"; a.rel="noopener"; a.textContent=it.linkLabel; a.addEventListener("click", function(e){ e.stopPropagation(); }); r.appendChild(a);
+  return c;
+}
+function nextDuel(){
+  tourStopAudio();
+  if(T.i+1 >= T.round.length){
+    if(T.i === T.round.length-1) T.next.push(T.round[T.i]);   /* qualifié d'office */
+    if(T.next.length === 1){ champion(T.next[0]); return; }
+    T.round = T.next; T.next = []; T.i = 0; T.rnd++;
+  }
+  var a = T.round[T.i], b = T.round[T.i+1];
+  $("tkick").textContent = roundName(T.round.length);
+  $("thead").textContent = "Duel "+(T.done+1)+" sur "+T.total;
+  $("tsub").textContent = "Clique sur celui que tu préfères.";
+  $("tprog").style.width = (T.done/T.total*100)+"%";
+  var D = $("duel"); D.innerHTML = ""; $("tctrl").innerHTML = "";
+  function pick(w){ return function(){ tourStopAudio(); T.next.push(w); T.i += 2; T.done++; nextDuel(); }; }
+  var ca = mkCard(a), cb = mkCard(b);
+  [ [ca,a],[cb,b] ].forEach(function(x){
+    x[0].addEventListener("click", pick(x[1]));
+    x[0].addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(x[1])(); } });
+    var h=document.createElement("span"); h.className="pickhint"; h.textContent="Choisir"; x[0].appendChild(h);
+  });
+  var vs = document.createElement("div"); vs.className="vs"; vs.textContent="VS";
+  D.appendChild(ca); D.appendChild(vs); D.appendChild(cb);
+  var q = document.createElement("button"); q.className="ghost"; q.textContent="Quitter le tournoi";
+  q.addEventListener("click", function(){ tourStopAudio(); $("tour").classList.add("hide"); $("end").classList.remove("hide"); window.scrollTo(0,0); });
+  $("tctrl").appendChild(q);
+}
+function champion(w){
+  tourStopAudio();
+  $("tkick").textContent = "Grand gagnant"; $("thead").textContent = "🏆 Ton champion";
+  $("tsub").textContent = "Après "+T.total+" duels, voici celui qui reste.";
+  $("tprog").style.width = "100%";
+  var D = $("duel"); D.innerHTML = ""; D.style.gridTemplateColumns = "1fr";
+  var c = mkCard(w); c.className += " champ"; c.removeAttribute("role"); c.tabIndex=-1;
+  D.appendChild(c);
+  var C = $("tctrl"); C.innerHTML = "";
+  var again = document.createElement("button"); again.textContent="Refaire un tournoi"; again.addEventListener("click", function(){ D.style.gridTemplateColumns=""; startTour(); });
+  var back = document.createElement("button"); back.className="ghost"; back.textContent="Retour à ma liste"; back.addEventListener("click", function(){ D.style.gridTemplateColumns=""; $("tour").classList.add("hide"); $("end").classList.remove("hide"); window.scrollTo(0,0); });
+  C.appendChild(again); C.appendChild(back);
+}
+$("tourbtn").addEventListener("click", startTour);
+</script>
+</body>
+</html>
