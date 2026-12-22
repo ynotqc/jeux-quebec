@@ -202,6 +202,13 @@ body:has(.card.playing) .eq i{animation:eq .9s ease-in-out infinite}
 .bscroll .champbox{fill:#ffe14d;stroke:#0d0d0d;stroke-width:4}
 .bscroll .ct1{font-family:"Archivo Black",sans-serif;font-size:12px;fill:#0d0d0d}
 .bscroll .ct2{font-family:"Archivo Black",sans-serif;font-size:14px;fill:#0d0d0d}
+
+.heroart{justify-self:center;width:min(78vw,380px);aspect-ratio:1;animation:floaty 3.6s ease-in-out infinite}
+.heroart svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(10px 10px 0 #0d0d0d)}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes clapa{0%,55%,100%{transform:rotate(-22deg)}70%{transform:rotate(0)}}
+.heroart .clap{animation:clapa 2.6s ease-in-out infinite}
+@media(max-width:760px){.heroart{order:-1;width:min(56vw,230px)}}
 </style>
 </head>
 <body>
@@ -224,7 +231,17 @@ body:has(.card.playing) .eq i{animation:eq .9s ease-in-out infinite}
     </div>
     <p class="note">Il n’existe pas de classement officiel des 50 meilleurs. Les 25 premiers viennent d’un sondage Léger pour <i>Le Journal de Montréal</i> (2021) sur les humoristes préférés des Québécois. Les 25 suivants sont une sélection d’humoristes connus que j’ai ajoutés. Les photos viennent de Wikipédia.</p>
   </div>
-  <div class="disc" aria-hidden="true"><div class="lab">🎤</div></div>
+  <div class="heroart" aria-hidden="true"><svg viewBox="0 0 300 300" aria-hidden="true"><defs><clipPath id="mh"><circle cx="150" cy="106" r="62"/></clipPath></defs>
+<g stroke="#0d0d0d" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M52 92 C38 110 38 140 52 158 M30 76 C8 106 8 144 30 174" fill="none" stroke-width="6"/>
+<path d="M248 92 C262 110 262 140 248 158 M270 76 C292 106 292 144 270 174" fill="none" stroke-width="6"/>
+<path d="M120 164 H180 L166 252 H134 Z" fill="#ff6bb5"/>
+<rect x="96" y="250" width="108" height="22" rx="6" fill="#0d0d0d"/>
+<circle cx="150" cy="106" r="62" fill="#3b5bff"/>
+<g clip-path="url(#mh)" stroke="#fff" stroke-width="4" opacity=".8"><path d="M80 70 L220 150 M80 100 L210 176 M100 50 L220 120 M80 130 L170 180 M120 44 L230 100 M80 50 L210 126 M80 150 L130 180 M160 44 L240 90"/><path d="M220 60 L90 140 M220 90 L90 170 M200 50 L80 120 M170 44 L80 96 M222 120 L110 170 M230 40 L100 120"/></g>
+<circle cx="150" cy="106" r="62" fill="none"/>
+<rect x="104" y="156" width="92" height="16" rx="4" fill="#ffe14d"/>
+</g></svg></div>
 </section>
 
 <section id="tour" class="hide">

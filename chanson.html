@@ -428,7 +428,7 @@ function buildGrid(){
     var d = document.createElement("div"); d.className="card"; d.id="c"+i; d.tabIndex=-1;
     d.innerHTML = '<div class="cov"><span>♪</span></div><div class="t"></div><div class="a"></div><div class="na"></div>';
     d.querySelector(".t").textContent = s.t; d.querySelector(".a").textContent = s.a;
-    d.addEventListener("click", function(){ if(phase==="choose") select(i); });
+    d.addEventListener("click", function(){ if(phase==="choose"){ pop(); select(i); } });
     g.appendChild(d);
   });
 }
