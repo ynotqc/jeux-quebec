@@ -254,22 +254,40 @@ function jsonp(url){
 }
 /* photo : image principale de la page Wikipédia de la personne ou du groupe */
 var cache = {};
+var KIND=/chant|musici|groupe|auteur|compositeur|rock|pop|folk|duo|artiste|singer|band|musician/i, WORD="chanteur";
 function lookup(it){
   if(cache[it.n]) return cache[it.n];
   cache[it.n] = (async function(){
     var nq = norm(it.q);
-    try{
-      var url = "https://fr.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=0&gsrlimit=6&gsrsearch="+encodeURIComponent(it.q+" musique")
-        +"&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1&exlimit=6&exsentences=2";
-      var j = await jsonp(url);
+    function pick(j, strict){
       var pages = Object.keys((j.query||{}).pages||{}).map(function(k){return j.query.pages[k]}).sort(function(a,b){return a.index-b.index});
       for(var i=0;i<pages.length;i++){
-        var p = pages[i], pt = norm((p.title||"").replace(/\s*\(.*\)\s*$/,""));
-        if(pt!==nq && pt.indexOf(nq)!==0 && nq.indexOf(pt)!==0) continue;
-        if(!/chant|musici|groupe|auteur|compositeur|rock|pop|folk|duo|artiste/i.test(p.extract||"") || !p.thumbnail) continue;
-        return {ok:true, img:p.thumbnail.source};
+        var p = pages[i]; if(!p.thumbnail) continue;
+        if(/peut d[ée]signer|homonymie/i.test(p.extract||"")) continue;
+        var pt = norm((p.title||"").replace(/\s*\(.*\)\s*$/,""));
+        var ok = pt===nq || (strict ? false : (pt.indexOf(nq)===0 || nq.indexOf(pt)===0));
+        if(!ok) continue;
+        if(!strict && !KIND.test(p.extract||"") && pt!==nq) continue;
+        return p.thumbnail.source;
       }
-    }catch(e){}
+      return null;
+    }
+    var base = "&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1&exsentences=2";
+    var tries = [
+      "titles="+encodeURIComponent(it.q)+"&redirects=1",
+      "generator=search&gsrnamespace=0&gsrlimit=8&gsrsearch="+encodeURIComponent(it.q+" "+WORD)+"&exlimit=8",
+      "generator=search&gsrnamespace=0&gsrlimit=8&gsrsearch="+encodeURIComponent(it.q)+"&exlimit=8"
+    ];
+    for(var h=0; h<2; h++){
+      var host = h? "en.wikipedia.org":"fr.wikipedia.org";
+      for(var k=0;k<tries.length;k++){
+        try{
+          var j = await jsonp("https://"+host+"/w/api.php?action=query&format=json&"+tries[k]+base);
+          var src = pick(j, k===0);
+          if(src) return {ok:true, img:src};
+        }catch(e){}
+      }
+    }
     return {ok:false};
   })();
   return cache[it.n];

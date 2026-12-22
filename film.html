@@ -327,26 +327,45 @@ function lookup(f){
   var key = f.t+"|"+f.y;
   if(cache[key]) return cache[key];
   cache[key] = (async function(){
-    var nt = norm(f.t);
-    try{
-      var url = "https://fr.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=0&gsrlimit=6&gsrsearch="+encodeURIComponent(f.t+" film "+f.y)
-        +"&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1&exlimit=6&exsentences=2";
-      var j = await jsonp(url);
+    var nt = norm(f.t), net=true;
+    var base = "&prop=pageimages|extracts&piprop=thumbnail&pithumbsize=500&exintro=1&explaintext=1&exsentences=2";
+    function pick(j){
       var pages = Object.keys((j.query||{}).pages||{}).map(function(k){return j.query.pages[k]}).sort(function(a,b){return a.index-b.index});
       var best=null, bs=0;
       pages.forEach(function(p){
+        if(!p.thumbnail) return;
+        var ex = p.extract||"";
+        if(/peut d[ée]signer|homonymie/i.test(ex)) return;
         var pt = norm((p.title||"").replace(/\s*\(.*\)\s*$/,""));
         if(!(pt===nt || pt.indexOf(nt)===0 || nt.indexOf(pt)===0)) return;
-        var ex = p.extract||"";
-        if(!/film/i.test(ex) || !p.thumbnail) return;
+        if(!/film|movie|drama|comedy|com[ée]die|drame|long m[ée]trage|documentaire/i.test(ex+" "+p.title)) return;
         var sc = 1;
-        for(var d=-1; d<=1; d++) if(ex.indexOf(String(f.y+d))>-1) sc = 2;
+        for(var d=-1; d<=1; d++) if((ex+p.title).indexOf(String(f.y+d))>-1) sc = 2;
         if(pt===nt) sc += .5;
         if(sc>bs){bs=sc;best=p}
       });
-      if(best) return {ok:true, img:best.thumbnail.source, page:best.title};
-      return {ok:false, net:false};
-    }catch(e){ return {ok:false, net:true}; }
+      return best;
+    }
+    var T = encodeURIComponent;
+    var tries = [
+      "titles="+T(f.t+" (film, "+f.y+")")+"|"+T(f.t+" (film)")+"|"+T(f.t+" (film québécois)")+"|"+T(f.t)+"&redirects=1",
+      "generator=search&gsrnamespace=0&gsrlimit=8&exlimit=8&gsrsearch="+T(f.t+" film "+f.y),
+      "generator=search&gsrnamespace=0&gsrlimit=8&exlimit=8&gsrsearch="+T(f.t+" film québécois"),
+      "generator=search&gsrnamespace=0&gsrlimit=8&exlimit=8&gsrsearch="+T(f.t+" Quebec film "+f.y)
+    ];
+    for(var h=0; h<2; h++){
+      var host = h? "en.wikipedia.org":"fr.wikipedia.org";
+      for(var k=0;k<tries.length;k++){
+        if(h && k==0) { /* en: titres directs */ }
+        try{
+          var j = await jsonp("https://"+host+"/w/api.php?action=query&format=json&"+tries[k]+base+(k==0?"&exlimit=4":""));
+          net=false;
+          var best = pick(j);
+          if(best) return {ok:true, img:best.thumbnail.source, page:best.title};
+        }catch(e){}
+      }
+    }
+    return {ok:false, net:net};
   })();
   return cache[key];
 }
